@@ -14,9 +14,9 @@ import os
 import socket
 import sys
 
-HOST = os.environ.get("FTP_HOST", "ftp.rsatlabs.com")
-USER = os.environ.get("FTP_USER", "u177591395.devUpload")
-REMOTE = os.environ.get("FTP_REMOTE_DIR", "/home/u177591395/domains/rsatlabs.com/public_html")
+HOST = os.environ.get("FTP_HOST", "ftp.micrgravity.com")
+USER = os.environ.get("FTP_USER", "u177591395.devUpload2")
+REMOTE = os.environ.get("FTP_REMOTE_DIR", "/home/u177591395/domains/micrgravity.com/public_html")
 LOCAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out")
 
 
@@ -104,7 +104,7 @@ def main():
         print(f"[{i}/{len(files)}] {rel}")
 
     ftp.quit()
-    print("\nDone. Check https://rsatlabs.com/")
+    print("\nDone. Check https://micrgravity.com/")
 
 
 if __name__ == "__main__":
