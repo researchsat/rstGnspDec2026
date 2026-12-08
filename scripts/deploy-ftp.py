@@ -11,6 +11,7 @@ same name are overwritten, everything else is left alone.
 import ftplib
 import getpass
 import os
+import socket
 import sys
 
 HOST = os.environ.get("FTP_HOST", "ftp.rsatlabs.com")
@@ -20,6 +21,13 @@ LOCAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out")
 
 
 def connect(password):
+    try:
+        socket.getaddrinfo(HOST, 21)
+    except socket.gaierror:
+        sys.exit(
+            f"The host name {HOST} does not resolve (no DNS record). Check the domain, "
+            "or use the server's IP address from your hosting panel: FTP_HOST=<ip> npm run deploy"
+        )
     try:
         ftp = ftplib.FTP_TLS(HOST, timeout=30)
         ftp.login(USER, password)
