@@ -32,8 +32,30 @@ const EMPTY: Values = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+// The server build posts to /api/contact. Static hosting has no API, so the
+// export build sets NEXT_PUBLIC_CONTACT_ENDPOINT=mailto: the visitor's email app
+// opens with the enquiry filled in. Any other value is a URL to POST JSON to.
+const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "/api/contact";
+
+function mailtoHref(v: Values) {
+  const lines = [
+    "Name: " + v.name,
+    "Organisation: " + v.org,
+    v.role ? "Role: " + v.role : "",
+    "Email: " + v.email,
+    "",
+    "What we are trying to decide:",
+    v.decision,
+    v.material ? "\nMaterial type: " + v.material : "",
+    v.interest.length ? "\nInterested in: " + v.interest.join(", ") : "",
+    v.timeline ? "Timeline: " + v.timeline : ""
+  ].filter((l) => l !== "");
+  const subject = "Feasibility enquiry: " + v.org;
+  return "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+}
+
 export function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState<false | "sent" | "mail">(false);
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -62,15 +84,20 @@ export function ContactForm() {
       if (first) first.focus();
       return;
     }
+    if (ENDPOINT === "mailto") {
+      window.location.href = mailtoHref(values);
+      setSent("mail");
+      return;
+    }
     setSubmitting(true);
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values)
       });
       if (res.ok) {
-        setSent(true);
+        setSent("sent");
       } else {
         setServerError("Something went wrong sending your message. Please email us directly.");
       }
@@ -86,10 +113,22 @@ export function ContactForm() {
       <div className="page-enter">
         <section className="section" style={{ minHeight: "60vh" }}>
           <div className="wrap-tight">
-            <p className="eyebrow mb-3">Enquiry received</p>
+            <p className="eyebrow mb-3">{sent === "mail" ? "One more step" : "Enquiry received"}</p>
             <div className="form-success">
-              <h2 style={{ fontSize: "clamp(1.6rem, 3vw, 2.4rem)" }}>Thanks. Your message is with our science team.</h2>
-              <p>We will reply within two business days. In the meantime, the Evidence page shows what others found.</p>
+              {sent === "mail" ? (
+                <>
+                  <h2 style={{ fontSize: "clamp(1.6rem, 3vw, 2.4rem)" }}>Your email app should now be open with your enquiry.</h2>
+                  <p>
+                    Press send there to reach our science team. If nothing opened, email us at{" "}
+                    <a href={"mailto:" + CONTACT.email} style={{ color: "var(--teal)", textDecoration: "underline", textUnderlineOffset: "3px" }}>{CONTACT.email}</a>.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h2 style={{ fontSize: "clamp(1.6rem, 3vw, 2.4rem)" }}>Thanks. Your message is with our science team.</h2>
+                  <p>We will reply within two business days. In the meantime, the Evidence page shows what others found.</p>
+                </>
+              )}
               <div className="row mt-3">
                 <Link className="btn btn--ink" href="/evidence">See the evidence</Link>
                 <button
