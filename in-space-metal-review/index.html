@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>In-Space Metal Manufacturing — Interactive Landscape Review</title>
+  <meta name="description" content="Interactive monograph and 3D solidification physics explorer for the December 2026 In-Space Metal Manufacturing Landscape Review." />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Top Instrumentation Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <span class="mono-pill">ISAM · METALS</span>
+        <span class="brand-title">Landscape Review <span class="muted">10 Dec 2026</span></span>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="search-trigger-wrap">
+          <button type="button" id="open-search-btn" class="ctrl-btn" aria-label="Search review and jump to section">
+            <span class="ctrl-icon" aria-hidden="true">⌕</span>
+            <span>Quick Find</span>
+            <kbd class="kbd-hint">/</kbd>
+          </button>
+        </div>
+
+        <div class="lens-picker" role="group" aria-label="Reading lens highlight">
+          <span class="lens-label">Lens:</span>
+          <button type="button" class="lens-btn is-active" data-lens="all" aria-pressed="true">All</button>
+          <button type="button" class="lens-btn" data-lens="phd" aria-pressed="false">PhD</button>
+          <button type="button" class="lens-btn" data-lens="cro" aria-pressed="false">CRO/CDMO</button>
+        </div>
+
+        <button type="button" id="theme-toggle" class="ctrl-btn theme-toggle" aria-label="Toggle color scheme">
+          <span class="theme-opt-dark">
+            <span aria-hidden="true">☾</span>
+            <span class="visually-hidden">Switch to dark theme</span>
+            <span class="btn-label" aria-hidden="true">Dark</span>
+          </span>
+          <span class="theme-opt-light">
+            <span aria-hidden="true">☀</span>
+            <span class="visually-hidden">Switch to light theme</span>
+            <span class="btn-label" aria-hidden="true">Light</span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true"><div id="read-progress" class="progress-bar"></div></div>
+  </header>
+
+  <div class="page-shell">
+    <!-- Sticky Scrollspy Rail -->
+    <aside class="rail" aria-label="Document navigation">
+      <div class="rail-header">
+        <span class="mono-eyebrow">INDEX · 01–08</span>
+      </div>
+      <nav id="scrollspy-nav" class="rail-nav" aria-label="Sections">
+        <a href="#sec-01" aria-current="true"><span class="idx">01</span> Executive Summary</a>
+        <a href="#sec-lab"><span class="idx">3D</span> Physics &amp; Orbit Lab</a>
+        <a href="#sec-kg"><span class="idx">KG</span> Knowledge Graph</a>
+        <a href="#sec-map"><span class="idx">MAP</span> Global Program Map</a>
+        <a href="#sec-02"><span class="idx">02</span> Activity Table &amp; Conflicts</a>
+        <a href="#sec-03"><span class="idx">03</span> Process Landscape</a>
+        <a href="#sec-04"><span class="idx">04</span> Solidification &amp; Gaps</a>
+        <a href="#sec-05"><span class="idx">05</span> Qualification &amp; Standards</a>
+        <a href="#sec-06"><span class="idx">06</span> Commercial Ecosystem</a>
+        <a href="#sec-07"><span class="idx">07</span> Implications</a>
+        <a href="#sec-08"><span class="idx">08</span> Limits &amp; Sources</a>
+      </nav>
+
+      <div class="rail-legend" aria-label="Evidence label key">
+        <div class="mono-eyebrow">EVIDENCE RIGOR KEY</div>
+        <ul id="evidence-legend-list" class="legend-list"></ul>
+      </div>
+    </aside>
+
+    <!-- Main Monograph Content -->
+    <main id="main-content" class="main-col">
+
+      <!-- Masthead / Hero -->
+      <section id="sec-01" class="section hero-section" tabindex="-1">
+        <div class="hero-meta-row">
+          <span class="mono-eyebrow">01 / EXECUTIVE SUMMARY</span>
+          <span class="mono-eyebrow">PREPARED 10 DECEMBER 2026 · SOURCES ≥2023 PRIORITISED</span>
+        </div>
+        <h1 class="hero-title">In-Space Metal Manufacturing: <em>Landscape Review</em></h1>
+        <p class="hero-scope" id="review-scope"></p>
+
+        <div class="exec-box">
+          <p class="exec-lead" id="exec-lead"></p>
+          <div class="stat-grid" id="exec-stats"></div>
+          <div class="inflection-panel">
+            <h2 class="sub-eyebrow">THREE INFLECTION POINTS TO WATCH</h2>
+            <ol id="inflection-list" class="inflection-list"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Three.js 3D Observatory & Solidification Physics Lab -->
+      <section id="sec-lab" class="section lab-section" tabindex="-1">
+        <div class="sec-head">
+          <div>
+            <span class="mono-eyebrow">INTERACTIVE 3D OBSERVATORY · THREE.JS</span>
+            <h2>Orbital Regimes, Melt-Pool Physics &amp; Feedstock Behaviour</h2>
+          </div>
+          <p class="sec-sub">Switch between the 3D orbital mission map (click any beacon to inspect), the wire-DED microgravity melt-pool simulator, and 0 g feedstock mechanics.</p>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-toolbar">
+            <div class="mode-switch" role="group" aria-label="3D simulation mode">
+              <button type="button" class="mode-btn is-active" data-mode="orbital" aria-pressed="true">Orbital Mission Map</button>
+              <button type="button" class="mode-btn" data-mode="meltpool" aria-pressed="false">Wire-DED Melt Pool</button>
+              <button type="button" class="mode-btn" data-mode="feedstock" aria-pressed="false">0 g Feedstock Compare</button>
+            </div>
+
+            <div class="lab-actions">
+              <button type="button" id="lab-pause-btn" class="ctrl-btn small" aria-pressed="false">Pause Motion</button>
+              <button type="button" id="lab-reset-btn" class="ctrl-btn small">Reset Camera</button>
+            </div>
+          </div>
+
+          <!-- Dynamic physics parameter bar (shown in meltpool & feedstock modes) -->
+          <div id="physics-controls" class="physics-bar" hidden>
+            <div class="phys-group">
+              <span class="phys-label">Gravity Level</span>
+              <div class="pill-row" role="group" aria-label="Gravity environment">
+                <button type="button" class="phys-btn" data-gravity="1">1.0 g (Earth)</button>
+                <button type="button" class="phys-btn" data-gravity="0.16">0.16 g (Lunar)</button>
+                <button type="button" class="phys-btn" data-gravity="0.027">0.027 g (Parabolic)</button>
+                <button type="button" class="phys-btn is-active" data-gravity="0.000001">10⁻⁶ g (Orbital)</button>
+              </div>
+            </div>
+            <div class="phys-group" data-melt-only>
+              <span class="phys-label">Atmosphere</span>
+              <div class="pill-row" role="group" aria-label="Chamber atmosphere">
+                <button type="button" class="phys-btn" data-atm="n2">N₂ (850–950 mbar)</button>
+                <button type="button" class="phys-btn is-active" data-atm="vacuum">High Vacuum</button>
+              </div>
+            </div>
+            <div class="phys-group" data-melt-only>
+              <span class="phys-label">Laser Duty</span>
+              <div class="pill-row" role="group" aria-label="Laser duty cycle">
+                <button type="button" class="phys-btn is-active" data-laser="pulsed">Pulsed (316L)</button>
+                <button type="button" class="phys-btn" data-laser="cw">CW (Ti-6Al-4V)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-stage-wrap">
+            <div id="three-canvas-host" class="three-host"></div>
+            <div id="three-hud" class="three-hud" aria-live="polite"></div>
+            <div id="orbital-legend" class="orbital-legend">
+              <span><i class="dot orbital"></i> Orbital Flown</span>
+              <span><i class="dot suborbital"></i> Suborbital / Parabolic</span>
+              <span><i class="dot unflown"></i> Unflown / Planned</span>
+              <span><i class="dot ground"></i> Ground / ISRU</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Knowledge Graph -->
+      <section id="sec-kg" class="section" tabindex="-1">
+        <div class="sec-head">
+          <div>
+            <span class="mono-eyebrow">KNOWLEDGE GRAPH · CAUSAL &amp; EVIDENCE NETWORK</span>
+            <h2>How Missions, Alloys, Physics Gaps &amp; Standards Connect</h2>
+          </div>
+          <p class="sec-sub">Click any node to isolate its causal neighborhood and inspect its structured summary, metrics, and linked citations. Drag nodes in Force Network mode or switch to Causal Lanes to trace cause-and-effect left-to-right.</p>
+        </div>
+
+        <div class="kg-shell">
+          <div class="kg-toolbar">
+            <div class="kg-toolbar-row">
+              <div class="mode-switch" role="group" aria-label="Knowledge graph layout">
+                <button type="button" class="kg-layout-btn is-active" data-layout="lanes" aria-pressed="true">Causal Lanes</button>
+                <button type="button" class="kg-layout-btn" data-layout="force" aria-pressed="false">Force Network</button>
+              </div>
+              <div class="kg-search-wrap">
+                <label for="kg-search-input" class="visually-hidden">Filter knowledge graph nodes</label>
+                <input id="kg-search-input" type="search" placeholder="Filter graph nodes (e.g. 316L, porosity, IMQCAM)…" />
+              </div>
+              <div class="lab-actions">
+                <button type="button" id="kg-zoom-in" class="ctrl-btn small" aria-label="Zoom in graph">+</button>
+                <button type="button" id="kg-zoom-out" class="ctrl-btn small" aria-label="Zoom out graph">−</button>
+                <button type="button" id="kg-reset" class="ctrl-btn small">Reset</button>
+              </div>
+            </div>
+
+            <div class="kg-toolbar-row">
+              <div id="kg-filters" class="pill-row" role="group" aria-label="Filter graph by category"></div>
+            </div>
+
+            <div class="kg-toolbar-row tours-row">
+              <span class="mono-eyebrow">GUIDED STORY TOURS:</span>
+              <div id="kg-tours" class="pill-row" role="group" aria-label="Guided causal tours"></div>
+            </div>
+          </div>
+
+          <div class="kg-workspace">
+            <div id="kg-canvas-host" class="kg-canvas-host"></div>
+            <aside id="kg-inspector" class="kg-inspector" aria-label="Selected knowledge graph node summary"></aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Global & Regime Program Map -->
+      <section id="sec-map" class="section" tabindex="-1">
+        <div class="sec-head">
+          <div>
+            <span class="mono-eyebrow">INTERACTIVE PROGRAM &amp; REGIME MAP</span>
+            <h2>Where Terrestrial Testbeds, Recovery Corridors &amp; Orbital Payloads Sit</h2>
+          </div>
+          <p class="sec-sub">Select any geographic cluster or quick-access chip to trace its flight regime arc and inspect its summary, highlights, and primary links.</p>
+        </div>
+
+        <div class="map-shell">
+          <div class="kg-toolbar">
+            <div class="kg-toolbar-row">
+              <div class="pill-row" role="group" aria-label="Map region zoom">
+                <button type="button" class="map-region-btn is-active" data-region="global" aria-pressed="true">Global</button>
+                <button type="button" class="map-region-btn" data-region="north-america" aria-pressed="false">North America</button>
+                <button type="button" class="map-region-btn" data-region="europe" aria-pressed="false">Europe</button>
+                <button type="button" class="map-region-btn" data-region="asia-pacific" aria-pressed="false">Asia-Pacific &amp; Australia</button>
+              </div>
+              <div class="pill-row" role="group" aria-label="Filter map nodes by flight status">
+                <button type="button" class="map-status-btn is-active" data-status="all" aria-pressed="true">All Clusters</button>
+                <button type="button" class="map-status-btn" data-status="orbital" aria-pressed="false">Orbital</button>
+                <button type="button" class="map-status-btn" data-status="suborbital" aria-pressed="false">Suborbital / Parabolic</button>
+                <button type="button" class="map-status-btn" data-status="unflown" aria-pressed="false">Unflown</button>
+                <button type="button" class="map-status-btn" data-status="ground" aria-pressed="false">Ground / Recovery</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-workspace">
+            <div class="map-stage-col">
+              <div id="program-map-host" class="program-map-host"></div>
+              <div id="map-node-chips" class="map-chips-bar" aria-label="Program map clusters"></div>
+            </div>
+            <aside id="map-summary-panel" class="map-summary-panel" aria-label="Selected map cluster summary"></aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 02: Activity Table & Conflicting Data -->
+      <section id="sec-02" class="section" tabindex="-1">
+        <div class="sec-head">
+          <div>
+            <span class="mono-eyebrow">02 / GLOBAL ACTIVITY &amp; CONFLICT REGISTER</span>
+            <h2>Flight Campaigns, Payloads &amp; Ground Analogues</h2>
+          </div>
+          <p class="sec-sub">TRL is shown only where explicitly stated by a source (<code>n/s</code> = not stated). Click any row to inspect full details and primary links, or sort by column.</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="pill-row" role="group" aria-label="Filter missions by flight regime">
+            <button type="button" class="filter-btn is-active" data-regime="all" aria-pressed="true">All (18)</button>
+            <button type="button" class="filter-btn" data-regime="orbital" aria-pressed="false">Orbital Flown</button>
+            <button type="button" class="filter-btn" data-regime="suborbital" aria-pressed="false">Suborbital</button>
+            <button type="button" class="filter-btn" data-regime="parabolic" aria-pressed="false">Parabolic</button>
+            <button type="button" class="filter-btn" data-regime="unflown" aria-pressed="false">Unflown / Planned</button>
+            <button type="button" class="filter-btn" data-regime="ground" aria-pressed="false">Ground / ISRU</button>
+          </div>
+          <div class="filter-search">
+            <label for="table-filter-input" class="visually-hidden">Filter activity table</label>
+            <input id="table-filter-input" type="search" placeholder="Filter player, alloy, process…" />
+          </div>
+        </div>
+
+        <div class="view-switch-row">
+          <span class="mono-eyebrow">VIEW</span>
+          <div class="view-switch" role="group" aria-label="Activity records view">
+            <button type="button" class="view-btn is-active" data-view="table" aria-pressed="true">Table</button>
+            <button type="button" class="view-btn" data-view="timeline" aria-pressed="false">Timeline</button>
+          </div>
+          <span class="view-hint">Same records, plotted chronologically. Filters apply to both.</span>
+        </div>
+
+        <div id="table-status" class="sr-status" role="status" aria-live="polite"></div>
+
+        <div id="activity-table-view" tabindex="0" role="region" aria-labelledby="activity-table-caption" class="table-wrapper">
+          <table id="activity-table" class="data-table">
+            <caption id="activity-table-caption" class="visually-hidden">In-space metal manufacturing activity table with sortable columns</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-type="text"><button type="button" commandfor="activity-table" command="--sort" aria-description="Sortable">Player</button></th>
+                <th scope="col" data-type="text"><button type="button" commandfor="activity-table" command="--sort" aria-description="Sortable">Process</button></th>
+                <th scope="col" data-type="text"><button type="button" commandfor="activity-table" command="--sort" aria-description="Sortable">Alloy</button></th>
+                <th scope="col" data-type="text"><button type="button" commandfor="activity-table" command="--sort" aria-description="Sortable">Platform / Orbit</button></th>
+                <th scope="col" data-type="number"><button type="button" commandfor="activity-table" command="--sort" aria-description="Sortable">Date</button></th>
+                <th scope="col" data-type="number"><button type="button" commandfor="activity-table" command="--sort" aria-description="Sortable">TRL</button></th>
+                <th scope="col">Key Result &amp; Sources</th>
+              </tr>
+            </thead>
+            <tbody id="activity-tbody"></tbody>
+          </table>
+        </div>
+
+        <div id="timeline-view" class="timeline-view" role="region" aria-label="Chronological timeline of activity records" hidden></div>
+
+        <div id="context-notes-grid" class="context-grid"></div>
+
+        <div class="subsection">
+          <div class="subhead-row">
+            <h3 class="sub-title">Conflicting Data Flagged (8 Discrepancies)</h3>
+            <span class="mono-eyebrow">CROSS-CHECKED CLAIMS</span>
+          </div>
+          <div id="conflicts-grid" class="conflicts-grid"></div>
+        </div>
+      </section>
+
+      <!-- Section 03: Process Landscape -->
+      <section id="sec-03" class="section" tabindex="-1">
+        <div class="sec-head">
+          <div>
+            <span class="mono-eyebrow">03 / PROCESS LANDSCAPE</span>
+            <h2>Eleven Metal Fabrication Routes in Microgravity &amp; Vacuum</h2>
+          </div>
+          <p class="sec-sub">Process-only SEC (MJ/kg) values reflect sourced boundaries and must not be conflated with cradle-to-gate extraction or intermittent orbital bus limits. Click &ldquo;3D View&rdquo; to inspect feedstock physics.</p>
+        </div>
+
+        <div class="pill-row process-filters" role="group" aria-label="Filter processes by category">
+          <button type="button" class="proc-filter-btn is-active" data-cat="all" aria-pressed="true">All Routes (11)</button>
+          <button type="button" class="proc-filter-btn" data-cat="Wire Melt" aria-pressed="false">Wire Melt</button>
+          <button type="button" class="proc-filter-btn" data-cat="Powder Bed" aria-pressed="false">Powder Bed</button>
+          <button type="button" class="proc-filter-btn" data-cat="Solid-State" aria-pressed="false">Solid-State</button>
+          <button type="button" class="proc-filter-btn" data-cat="Powder Blown" aria-pressed="false">Blown Powder / Cold Spray</button>
+        </div>
+
+        <div id="process-cards-grid" class="process-grid"></div>
+
+        <!-- Platform Timescale Visual -->
+        <div class="timescale-card">
+          <div class="subhead-row">
+            <h3>Platform Reduced-Gravity Duration vs. Process Scale</h3>
+            <span class="mono-eyebrow">ANALOGUE LIMITS (SECTION 4)</span>
+          </div>
+          <div class="timescale-bars">
+            <div class="ts-row">
+              <span class="ts-name">Drop Tower (DED-arc)</span>
+              <div class="ts-track"><div class="ts-fill" style="--w: 8%"></div></div>
+              <span class="ts-val">2.5 s · single droplets</span>
+            </div>
+            <div class="ts-row">
+              <span class="ts-name">Parabolic Flight (C-9 / NASA-OSU)</span>
+              <div class="ts-track"><div class="ts-fill" style="--w: 18%"></div></div>
+              <span class="ts-val">~20 s · 0.027 g avg (1 powder layer)</span>
+            </div>
+            <div class="ts-row">
+              <span class="ts-name">Sounding Rocket (MAPHEUS / XRMON)</span>
+              <div class="ts-track"><div class="ts-fill" style="--w: 44%"></div></div>
+              <span class="ts-val">~6.5 min · single small parts</span>
+            </div>
+            <div class="ts-row">
+              <span class="ts-name">Orbital LEO (ISS / Free-flyer)</span>
+              <div class="ts-track"><div class="ts-fill orbital-fill" style="--w: 100%"></div></div>
+              <span class="ts-val">Continuous ~10⁻⁶ g · multi-layer DED</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 04: Solidification Science & Top 5 Gaps -->
+      <section id="sec-04" class="section" tabindex="-1">
+        <div class="sec-head">
+          <div>
+            <span class="mono-eyebrow">04 / SOLIDIFICATION SCIENCE IN MICROGRAVITY</span>
+            <h2>What Is Established vs. Top Five Open Gaps</h2>
+          </div>
+          <p class="sec-sub">Explore the five established experimental domains, followed by the five commercially ranked scientific gaps.</p>
+        </div>
+
+        <div class="tabs-shell" id="solidification-tabs">
+          <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Solidification science pillars">
+            <button type="button" role="tab" id="tab-cetsol" aria-selected="true" focusgroupstart>Diffusive (CETSOL)</button>
+            <button type="button" role="tab" id="tab-xrmon" aria-selected="false">Marangoni &amp; XRMON</button>
+            <button type="button" role="tab" id="tab-eml" aria-selected="false">ISS-EML &amp; CSS CMPR</button>
+            <button type="button" role="tab" id="tab-meltpool" aria-selected="false">Analogues &amp; TEMHD</button>
+            <button type="button" role="tab" id="tab-models" aria-selected="false">CFD / ICME Gaps</button>
+          </div>
+          <div id="solidification-panels" class="tabpanels-stack"></div>
+        </div>
+
+        <div class="subsection">
+          <div class="subhead-row">
+            <h3 class="sub-title">Orbital Thermophysical Property Benchmarks (ISS-EML, ELF &amp; CSS CMPR)</h3>
+            <span class="mono-eyebrow">CONTAINERLESS LIQUID DATASETS</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="thermo-caption" class="table-wrapper">
+            <table id="thermo-table" class="data-table">
+              <caption id="thermo-caption" class="visually-hidden">Orbital thermophysical property benchmarks comparing surface tension, viscosity, density, specific heat, and 1 g bias</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Alloy / System</th>
+                  <th scope="col">Facility</th>
+                  <th scope="col">Surface Tension <span class="keep-case">&sigma;(T)</span></th>
+                  <th scope="col">Viscosity <span class="keep-case">&eta;(T)</span></th>
+                  <th scope="col">Density <span class="keep-case">&rho;</span> &amp; Specific Heat <span class="keep-case">C<sub>p</sub></span></th>
+                  <th scope="col"><span class="keep-case">&micro;g vs. 1 g</span> Insight</th>
+                </tr>
+              </thead>
+              <tbody id="thermo-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subhead-row">
+            <h3 class="sub-title">Top Five Open Scientific Gaps (Ranked by Commercial Relevance)</h3>
+            <span class="mono-eyebrow">CLICK TO EXPAND MECHANISMS</span>
+          </div>
+          <div id="gaps-accordion" class="gaps-list"></div>
+        </div>
+      </section>
+
+      <!-- Section 05: Qualification & Standards -->
+      <section id="sec-05" class="section" tabindex="-1">
+        <div class="sec-head">
+          <div>
+            <span class="mono-eyebrow">05 / QUALIFICATION &amp; STANDARDS</span>
+            <h2>The Specimen-Intensive Impasse</h2>
+          </div>
+          <p class="sec-sub">Terrestrial aerospace standards collide directly with layer-by-layer closed-loop orbital operations and mass constraints.</p>
+        </div>
+
+        <div id="qual-pillars-grid" class="qual-grid"></div>
+
+        <div class="subsection">
+          <h3 class="sub-title">Standards Coverage Matrix</h3>
+          <div id="standards-list" class="standards-grid"></div>
+        </div>
+      </section>
+
+      <!-- Section 06: Commercial Ecosystem -->
+      <section id="sec-06" class="section" tabindex="-1">
+        <div class="sec-head">
+          <div>
+            <span class="mono-eyebrow">06 / COMMERCIAL ECOSYSTEM &amp; OPPORTUNITIES</span>
+            <h2>Market Structure, Capital Flows &amp; Australia Lens</h2>
+          </div>
+          <p class="sec-sub">Institutional defence and space agency buyers sustain current activity; zero recurring commercial metal production exists.</p>
+        </div>
+
+        <div id="eco-metrics-grid" class="stat-grid three-col"></div>
+
+        <div class="subsection" style="margin-top:1.4rem;">
+          <div class="subhead-row">
+            <h3 class="sub-title">Launch Cost Arbitrage vs. Mass Replacement ($/kg)</h3>
+            <span class="mono-eyebrow">ECONOMICS BY DESTINATION</span>
+          </div>
+          <div id="launch-arbitrage-grid" class="stat-grid three-col"></div>
+        </div>
+
+        <div class="split-ecosystem">
+          <div class="eco-panel">
+            <h3 class="sub-title">Observed Funding &amp; Contracts</h3>
+            <div id="funding-list" class="funding-list"></div>
+          </div>
+
+          <div class="eco-panel australia-panel">
+            <div class="aus-header">
+              <span class="mono-eyebrow">AUSTRALIA ECOSYSTEM</span>
+              <h3>Moon to Mars &amp; Domestic Capability</h3>
+            </div>
+            <p id="aus-summary" class="aus-summary"></p>
+            <ul id="aus-list" class="aus-list"></ul>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h3 class="sub-title">Top Five Commercial Opportunities (Ranked)</h3>
+          <div id="opportunities-list" class="opp-list"></div>
+        </div>
+      </section>
+
+      <!-- Section 07: Strategic Implications -->
+      <section id="sec-07" class="section" tabindex="-1">
+        <div class="sec-head">
+          <div>
+            <span class="mono-eyebrow">07 / AUTHOR INFERENCES &amp; STRATEGY</span>
+            <h2>Implications for Research &amp; Space CRO/CDMOs</h2>
+          </div>
+          <p class="sec-sub" id="implications-note"></p>
+        </div>
+
+        <div class="implications-grid">
+          <article class="imp-card" data-lens-target="phd">
+            <div class="imp-head">
+              <span class="mono-eyebrow">LENS A · ACADEMIC RESEARCH</span>
+              <h3>PhD on Gravity-Dependent Solidification in DED</h3>
+            </div>
+            <ul id="phd-implications" class="imp-list"></ul>
+          </article>
+
+          <article class="imp-card" data-lens-target="cro">
+            <div class="imp-head">
+              <span class="mono-eyebrow">LENS B · COMMERCIAL SERVICE</span>
+              <h3>Space CRO/CDMO Materials-Qualification Packages</h3>
+            </div>
+            <ul id="cro-implications" class="imp-list"></ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 08: Limits & Source Register -->
+      <section id="sec-08" class="section" tabindex="-1">
+        <div class="sec-head">
+          <div>
+            <span class="mono-eyebrow">08 / METHODOLOGY &amp; PROVENANCE</span>
+            <h2>Limits of This Review &amp; Complete Source Register</h2>
+          </div>
+          <p class="sec-sub">Every source cited was opened during this review; DOIs were verified against Crossref. Filter the register below by evidence class.</p>
+        </div>
+
+        <div class="limits-box">
+          <h3 class="sub-title">Explicit Scope &amp; Access Boundaries</h3>
+          <ul id="limits-list" class="limits-list"></ul>
+        </div>
+
+        <div class="subsection">
+          <div class="subhead-row">
+            <h3 class="sub-title">Verified Source Register</h3>
+            <div class="pill-row" role="group" aria-label="Filter sources by evidence tag">
+              <button type="button" class="src-filter-btn is-active" data-tag="all" aria-pressed="true">All Sources</button>
+              <button type="button" class="src-filter-btn" data-tag="PR" aria-pressed="false">[PR]</button>
+              <button type="button" class="src-filter-btn" data-tag="CP" aria-pressed="false">[CP]</button>
+              <button type="button" class="src-filter-btn" data-tag="PRESS" aria-pressed="false">[PRESS]</button>
+            </div>
+          </div>
+          <div id="source-register" class="source-register"></div>
+        </div>
+      </section>
+
+      <footer class="doc-footer">
+        <p>In-Space Metal Manufacturing: Landscape Review · Interactive Edition (HTML / CSS / JS / Three.js) · Data verbatim from 10 December 2026 review.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Mission Detail Modal Dialog -->
+  <dialog id="detail-dialog" class="modal-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <span id="dialog-eyebrow" class="mono-eyebrow">MISSION RECORD</span>
+          <h2 id="dialog-title"></h2>
+        </div>
+        <button type="button" id="dialog-close" class="ctrl-btn small" aria-label="Close detail dialog">Close ✕</button>
+      </div>
+      <div id="dialog-body" class="dialog-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Quick Find Search Dialog -->
+  <dialog id="search-dialog" class="modal-dialog search-modal" closedby="any" aria-labelledby="search-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h2 id="search-dialog-title">Quick Find across Players, Processes &amp; Gaps</h2>
+        <button type="button" id="search-close" class="ctrl-btn small" aria-label="Close search">Esc</button>
+      </div>
+      <div class="search-modal-input-wrap">
+        <label for="global-search-input" class="visually-hidden">Search the review</label>
+        <input id="global-search-input" type="search" placeholder="Type e.g. 316L, porosity, ThinkOrbital, Australia, NASA-STD-6030…" autocomplete="off" />
+      </div>
+      <ul id="global-search-results" class="search-results-list"></ul>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
