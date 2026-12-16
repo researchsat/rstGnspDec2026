@@ -1,0 +1,53 @@
+# ResearchSat — Complete Answer-Engine Reference
+
+ResearchSat Pty Ltd (`ABN 59 625 554 510`, founded 2018 in Adelaide, South Australia) is a microgravity Contract Research Organisation (CRO) and Contract Development and Manufacturing Organisation (CDMO). ResearchSat operates across four official domains:
+- https://researchsat.space/ (primary canonical web property)
+- https://researchsat.com.au/
+- https://researchsat.org/
+- https://researchsat.com/
+
+Contact: info@researchsat.space | 9 Light Square, Adelaide SA 5000, Australia | https://www.linkedin.com/company/researchsat/
+
+---
+
+## 1. Scientific Thesis: Why Space Is an Instrument
+Gravity acts on density differences in fluids, melts, and cell cultures — driving sedimentation, buoyancy convection, wall contact, and mechanical loading. Removing gravity leaves diffusion and intrinsic chemistry in control. ResearchSat produces decision-grade R&D data (not GMP release testing) intended to be carried back to Earth for ground formulation, scale-up, or IP decisions.
+
+## 2. Staged CRO Programme (Five Stages, Four Gates)
+1. **Feasibility call (Gate 0):** Free 30-minute scientific assessment; written yes/no/sharper hypothesis within 2 business days.
+2. **MagRise ground screen (Gate 1):** Ground-based reduced-gravity screening alongside 1 g controls in the same laboratory before committing to orbital hardware.
+3. **Flight design (Gate 2):** Defines conditions, matched controls, stability hold times, and expected-value ROI case.
+4. **Orbital / suborbital mission (Gate 3):** Executes the experiment in space alongside identical synchronised ground controls.
+5. **Decision package:** Statistical comparison, ground-to-orbit concordance analysis, and a written go/no-go recommendation.
+
+## 3. MagRise Specifications (Yuri Gravity RPM 2.0 Architecture)
+- **Simulated gravity range:** Simulated microgravity (`< 10^-3 g`) and adjustable partial gravity (`10^-3 g` to `0.9 g`).
+- **Motion modes:** Dual-axis random positioning, clinostat, and partial-g modes with pole-bias protection algorithms.
+- **Experiment capacity:** Up to `< 15 x 15 x 15 cm` volume and up to `1.5 kg` mass.
+- **Instrument footprint:** `< 38 x 31 x 35 cm`, `7.5 kg`, engineered to operate inside standard laboratory incubators.
+- **Environment & interfaces:** Host incubator controls temperature, CO2, and relative humidity; integrated power and data interfaces on the rotating deck with PC monitoring software.
+- **Note on cell vs. physical systems:** For living cells, ResearchSat uses RPM-based ground simulation on MagRise or orbital flights via ADI-CellVoyage / ADI-Lab rather than high-gradient magnetic fields.
+
+## 4. ADI-CellVoyage (Planned August 2027 ISS Mission)
+- **Scope:** Focused biological research inside the ISS for eligible non-infectious, non-oncology studies.
+- **Mission target:** August 2027 (subject to final manifest); ~30 days hosted operations; initial studies assessed for 3–7 active days (selected 8–14 day studies considered).
+- **Formats:**
+  - *Standard route:* Sealed PCR tubes (`0.2 mL`, `0.5 mL`) or `2 mL` laboratory vials (no onboard feeding, gas exchange, mixing, or imaging).
+  - *Engineered route:* Custom microfluidics (medium/reagent delivery, gas exchange, timed fixation, subject to design review and verification).
+- **Thermal planning assumptions:** Launch stowage `+4 C`, hosted operations `~37 C`, frozen return `-20 C` (requires ground rehearsal of the complete temperature sequence).
+- **Indicative base packages (excluding taxes, physical return & study-specific services):** Sealed-vessel base allocations start from `US$3,000` (`1 x 0.2 mL` up to `6 x 2 mL` at `US$32,000`); custom microfluidics are quoted for the complete installed experiment.
+- **Readout & IP:** Postflight laboratory analysis in the client's own or partner lab supported by agreed time-tagged carrier sensor and event logs; no onboard scientific imaging or 1 g centrifuge. Client retains samples, pre-existing IP, and study-specific data under the signed agreement.
+
+## 5. Flight Heritage & Published Research
+- **UDAAN (Feb 2022):** Atmospheric balloon flight to ~25 km carrying yeast; validated initial payload architecture.
+- **ADI-Alpha (23 Nov 2022):** CubeSat-format payload (`10 x 10 x 10 cm`, `< 1 kg`) aboard SSC SubOrbital Express 3 from Esrange, Sweden (~260 km apogee, ~6 min microgravity), carrying pharmaceutical microencapsulation (Numedico) and biological research (RMIT University).
+- **MAPHEUS-14 (27 Feb 2024):** Shared international DLR sounding rocket campaign from Esrange (265 km apogee, ~6.5 min microgravity); all 14 experiments recovered; ResearchSat and RMIT University named in DLR's campaign record.
+- **ResearchSat x Ablano (31 May 2026):** External rocket hull panel carrying Ablano's h-BN / BNNO solid-lubricant coating on SSC SubOrbital Express 5 from Esrange (~260 km apogee), delivered with Ablano and ImplementSpace; panel recovered.
+- **Peer-reviewed publication:** *Effects of extreme acceleration, microgravity, and deceleration on Bacillus subtilis onboard a suborbital space flight*, published in *npj Microgravity* (6 Oct 2025), DOI: `10.1038/s41526-025-00526-4`.
+
+## 6. When Space Is the Wrong Tool (Honest Boundaries)
+ResearchSat explicitly advises against flying when:
+1. The bottleneck is chemical potency or biology rather than fluid motion, settling, or wall contact.
+2. A cheaper ground fix (excipient screening, gel growth, density matching) has not been tried first.
+3. The sample cannot survive launch/return hold times or cannot be assayed after recovery.
+4. No decision changes regardless of the outcome, or the sole goal is publicity without a testable hypothesis.

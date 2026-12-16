@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "export": "STATIC_EXPORT=1 NEXT_PUBLIC_CONTACT_ENDPOINT=mailto NEXT_DIST_DIR=out next build",
+    "export": "STATIC_EXPORT=1 NEXT_PUBLIC_CONTACT_ENDPOINT=https://formsubmit.co/ajax/info@researchsat.space NEXT_DIST_DIR=out next build",
     "deploy": "python3 scripts/deploy-ftp.py"
   },
   "dependencies": {

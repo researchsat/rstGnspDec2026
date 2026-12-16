@@ -7,6 +7,8 @@ import { SourceChip } from "@/components/SourceChip";
 import { CTABand } from "@/components/CTABand";
 import { pageMeta } from "@/lib/seo";
 import { Masthead } from "@/components/Masthead";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = pageMeta(
   "roi",
@@ -17,6 +19,7 @@ export const metadata: Metadata = pageMeta(
 export default function ROIPage() {
   return (
     <div className="page-enter">
+      <JsonLd data={breadcrumbSchema([["Home", "/"], ["ROI & Go/No-Go", "/roi"]])} />
       <Masthead
         kicker="Go/no-go framework"
         title="A mission should pay for itself in decisions."
@@ -70,6 +73,21 @@ export default function ROIPage() {
               Every ResearchSat proposal includes this estimate, filled in with your numbers and agreed before any money is spent.
             </p>
             <div className="mt-5"><ROIEquation /></div>
+            <div className="grid-3 mt-4" style={{ gap: "1rem 2rem" }}>
+              {[
+                ["Expected upside", "Probability of a real gravity effect multiplied by what acting on that result is worth to the programme."],
+                ["Value of stopping early", "Chance of no useful effect multiplied by the downstream spend you avoid by dropping a dead-end route."],
+                ["Programme cost", "Total spend for feasibility, ground screening, flight and analysis subtracted from the two outcomes."]
+              ].map(([t, d]) => (
+                <div key={t} style={{ borderTop: "1px solid var(--rule)", paddingTop: "0.8rem" }}>
+                  <span className="case-field-k" style={{ color: "var(--teal)" }}>{t}</span>
+                  <p style={{ margin: 0, fontSize: "0.86rem", color: "var(--ink-70)", lineHeight: 1.55 }}>{d}</p>
+                </div>
+              ))}
+            </div>
+            <p className="body measure mt-4" style={{ fontSize: "0.92rem", color: "var(--slate)" }}>
+              Worked example: with a 45% chance of a $4M upside, a 55% chance of saving $600k by stopping early, and a $450k programme cost, the expected value is (0.45 × $4M) + (0.55 × $600k) − $450k = $1.68M (3.7× cost).
+            </p>
 
             <div className="grid-2 mt-5" style={{ gap: "1.5rem 2.5rem" }}>
               {[

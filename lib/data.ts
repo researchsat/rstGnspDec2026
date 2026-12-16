@@ -10,6 +10,8 @@ export type Route =
   | "how-it-works"
   | "applications"
   | "first-mission"
+  | "flight-heritage"
+  | "adi-cellvoyage"
   | "about"
   | "contact"
   | "faq"
@@ -282,6 +284,8 @@ export const ROUTE_TITLES: Record<Route, string> = {
   "how-it-works": "How a Microgravity Program Works: Stages and Go/No-Go Gates | ResearchSat",
   applications: "Microgravity Applications: Biologics, Small Molecules, Cells and Materials | ResearchSat",
   "first-mission": "Your First Space Research Mission: Start With a Question | ResearchSat",
+  "flight-heritage": "Flight Heritage | ResearchSat",
+  "adi-cellvoyage": "ADI-CellVoyage | ISS Research by ResearchSat",
   about: "About ResearchSat | Microgravity CRO/CDMO, Adelaide",
   contact: "Contact ResearchSat | Book a Feasibility Call",
   faq: "Microgravity Research FAQ: Science, Cost, Data and Timelines | ResearchSat",
@@ -297,6 +301,13 @@ export const SITE = {
   description:
     "Remove gravity as a variable in your process. Screen on the ground with MagRise, confirm in orbit with ADI-Lab, and leave with a go/no-go decision."
 };
+
+export const OFFICIAL_DOMAINS = [
+  "https://researchsat.space",
+  "https://researchsat.com.au",
+  "https://researchsat.org",
+  "https://researchsat.com"
+] as const;
 
 /** Company identity and contact details (sources: researchsat.space/contact, ABN Lookup). */
 export const CONTACT = {

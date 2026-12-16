@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { SectionPlain } from "@/components/Section";
-import { Tbc } from "@/components/Tbc";
 import { CTABand } from "@/components/CTABand";
 import { Masthead } from "@/components/Masthead";
 import { Media, Plate } from "@/components/Media";
 import { PartnerBand } from "@/components/PartnerWall";
 import { CONTACT } from "@/lib/data";
 import { pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = pageMeta(
   "about",
@@ -31,7 +32,7 @@ const TEAM: { name: string; role: string; bio: string; img: string }[] = [
   {
     name: "Lakshmi Kusumasanthi Pilla",
     role: "Systems Analyst",
-    bio: "",
+    bio: "Systems Analyst supporting ResearchSat’s engineering systems, cross-functional coordination and day-to-day company operations.",
     img: "/images/team/researchsat-santhi-portrait.png"
   }
 ];
@@ -50,16 +51,17 @@ const PUBLICATIONS = [
 
 const MILESTONES: [string, string][] = [
   ["2018", "ResearchSat founded in Adelaide, starting out in UniSA’s Innovation & Collaboration Centre"],
-  ["2022", "UDAAN carries yeast to 25 km (February); ADI-Alpha flies from Esrange, Sweden (November)"],
-  ["2023", "ADI-Beta, our second sub-orbital mission, flies custom electronics and microbes"],
-  ["2025", "Results published with RMIT University in npj Microgravity"],
-  ["2026", "External materials panel with Ablano flies on SSC’s SubOrbital Express 5"],
-  ["2027", "First ISS mission, targeting August, with 4U of research capacity on our 6U platform"]
+  ["2022", "UDAAN atmospheric balloon flight carries yeast to 25 km (February); ADI-Alpha suborbital rocket payload flies from Esrange, Sweden (November)"],
+  ["2024", "ResearchSat and RMIT University participate in DLR’s MAPHEUS-14 suborbital campaign from Esrange (February)"],
+  ["2025", "Suborbital biology results published with RMIT University in npj Microgravity (October)"],
+  ["2026", "External materials coating panel with Ablano and ImplementSpace flies on SSC’s SubOrbital Express 5 (May)"],
+  ["2027", "Planned ISS mission targeting August, including ADI-CellVoyage biological flights"]
 ];
 
 export default function AboutPage() {
   return (
     <div className="page-enter">
+      <JsonLd data={breadcrumbSchema([["Home", "/"], ["About", "/about"]])} />
       <Masthead
         kicker="Adelaide, South Australia · since 2018"
         title="We treat gravity as a variable, not a backdrop."
@@ -87,7 +89,7 @@ export default function AboutPage() {
           </p>
           <dl className="facts mt-4">
             <div><dt>Founded</dt><dd>2018, Adelaide</dd></div>
-            <div><dt>Flight heritage</dt><dd>Four flights since 2022</dd></div>
+            <div><dt>Flight heritage</dt><dd>Atmospheric balloon flight (UDAAN) and three suborbital rocket campaigns since 2022</dd></div>
             <div><dt>Next</dt><dd>ISS mission, August 2027</dd></div>
           </dl>
         </Media>
@@ -112,7 +114,6 @@ export default function AboutPage() {
       <SectionPlain>
         <div className="row-between mb-4">
           <h2>Who you will work with</h2>
-          <Tbc>bio wording</Tbc>
         </div>
         <div className="people people--3">
           {TEAM.map((p) => (
@@ -186,6 +187,9 @@ export default function AboutPage() {
             </p>
             <p className="body mt-3">
               Being here puts us close to the people and facilities that make staged microgravity programs work. You will find us at {CONTACT.street} in the Adelaide city centre.
+            </p>
+            <p className="body mt-3">
+              Eligible Australian and collaborating R&amp;D programmes can also offset qualifying research expenditure through the Federal R&amp;D Tax Incentive, the Industry Growth Program, and South Australian Space Industry Centre grants.
             </p>
           </div>
           <div>

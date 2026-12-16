@@ -56,12 +56,20 @@ export function CompareSlider({ height }: { height?: string }) {
         <img
           src="/assets/img/micrograph-ground.jpg"
           alt="Protein crystals grown in a laboratory on Earth: irregular, clustered, many different sizes."
+          width={1000}
+          height={1000}
+          fetchPriority="high"
+          decoding="async"
         />
         <div className="compare-after" style={{ clipPath: "inset(0 0 0 " + pos + "%)" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/assets/img/micrograph-orbit.jpg"
             alt="Protein crystals grown in microgravity: uniform, evenly sized, well separated."
+            width={1200}
+            height={1200}
+            fetchPriority="high"
+            decoding="async"
           />
         </div>
         <div className="compare-line" style={{ left: pos + "%" }}>
@@ -94,7 +102,7 @@ export function CompareSlider({ height }: { height?: string }) {
       </div>
       <FigureNote num="Fig. 01">
         Same material, same scale, same analytics. Ground-grown crystals sort themselves by size; in orbit they do not.
-        <span className="tbc" style={{ marginLeft: "0.5rem" }}>Illustrative render</span>
+        <span className="chip chip--ghost" style={{ marginLeft: "0.5rem" }}>Illustrative render</span>
       </FigureNote>
     </figure>
   );

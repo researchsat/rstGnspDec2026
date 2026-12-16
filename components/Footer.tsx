@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CONTACT } from "@/lib/data";
+import { CONTACT, OFFICIAL_DOMAINS } from "@/lib/data";
 
 export function Footer() {
   return (
@@ -31,6 +31,8 @@ export function Footer() {
           <div>
             <p className="footer-h">Services</p>
             <ul className="footer-list">
+              <li><Link href="/magrise">MagRise</Link></li>
+              <li><Link href="/adi-cellvoyage">ADI-CellVoyage</Link></li>
               <li><Link href="/how-it-works">How It Works</Link></li>
               <li><Link href="/applications">Applications</Link></li>
               <li><Link href="/first-mission">First Mission</Link></li>
@@ -40,6 +42,7 @@ export function Footer() {
             <p className="footer-h">Company</p>
             <ul className="footer-list">
               <li><Link href="/about">About</Link></li>
+              <li><Link href="/flight-heritage">Flight Heritage</Link></li>
               <li><Link href="/contact">Contact</Link></li>
               <li><a href={"mailto:" + CONTACT.email}>{CONTACT.email}</a></li>
               <li><a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
@@ -53,6 +56,18 @@ export function Footer() {
         <div className="footer-line">
           <span>
             {CONTACT.legalName} · ABN {CONTACT.abn}
+            <span style={{ display: "block", marginTop: "0.35rem", fontSize: "0.74rem" }}>
+              Official domains:{" "}
+              {OFFICIAL_DOMAINS.map((url, idx) => {
+                const host = url.replace("https://", "");
+                return (
+                  <span key={url}>
+                    <a href={url} rel="noopener">{host}</a>
+                    {idx < OFFICIAL_DOMAINS.length - 1 ? " · " : ""}
+                  </span>
+                );
+              })}
+            </span>
           </span>
           <span className="footer-legal">
             <Link href="/privacy">Privacy</Link>

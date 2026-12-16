@@ -32,32 +32,39 @@ const EMPTY: Values = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-// The server build posts to /api/contact. Static hosting has no API, so the
-// export build sets NEXT_PUBLIC_CONTACT_ENDPOINT=mailto: the visitor's email app
-// opens with the enquiry filled in. Any other value is a URL to POST JSON to.
+// The server build posts to /api/contact. Static export builds post directly
+// to FormSubmit (https://formsubmit.co/ajax/info@researchsat.space) with a
+// zero-loss draft-preview + mailto fallback if blocked by a firewall/offline.
 const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "/api/contact";
 
-function mailtoHref(v: Values) {
-  const lines = [
-    "Name: " + v.name,
-    "Organisation: " + v.org,
-    v.role ? "Role: " + v.role : "",
-    "Email: " + v.email,
+function formatDraft(v: Values) {
+  return [
+    `Name: ${v.name}`,
+    `Organisation: ${v.org}`,
+    v.role ? `Role: ${v.role}` : "",
+    `Email: ${v.email}`,
     "",
     "What we are trying to decide:",
     v.decision,
-    v.material ? "\nMaterial type: " + v.material : "",
-    v.interest.length ? "\nInterested in: " + v.interest.join(", ") : "",
-    v.timeline ? "Timeline: " + v.timeline : ""
-  ].filter((l) => l !== "");
+    v.material ? `\nMaterial type: ${v.material}` : "",
+    v.interest.length ? `\nInterested in: ${v.interest.join(", ")}` : "",
+    v.timeline ? `Timeline: ${v.timeline}` : ""
+  ]
+    .filter((l) => l !== "")
+    .join("\n");
+}
+
+function mailtoHref(v: Values) {
   const subject = "Feasibility enquiry: " + v.org;
-  return "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+  return "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(formatDraft(v));
 }
 
 export function ContactForm() {
-  const [sent, setSent] = useState<false | "sent" | "mail">(false);
+  const [sent, setSent] = useState<false | "sent" | "draft">(false);
   const [submitting, setSubmitting] = useState(false);
-  const [serverError, setServerError] = useState<string | null>(null);
+  const [fallbackReason, setFallbackReason] = useState<string | null>(null);
+  const [copyStatus, setCopyStatus] = useState<string | null>(null);
+  const [honey, setHoney] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [values, setValues] = useState<Values>(EMPTY);
 
@@ -78,34 +85,82 @@ export function ContactForm() {
 
   const submit = async (ev: FormEvent) => {
     ev.preventDefault();
-    setServerError(null);
+    setFallbackReason(null);
+    setCopyStatus(null);
     if (!validate()) {
       const first = document.querySelector<HTMLElement>('[aria-invalid="true"]');
       if (first) first.focus();
       return;
     }
     if (ENDPOINT === "mailto") {
-      window.location.href = mailtoHref(values);
-      setSent("mail");
+      setSent("draft");
       return;
     }
     setSubmitting(true);
     try {
+      const isFormSubmit = ENDPOINT.includes("formsubmit.co");
+      const body = isFormSubmit
+        ? {
+            name: values.name.trim(),
+            organisation: values.org.trim(),
+            role: values.role.trim(),
+            email: values.email.trim(),
+            decision: values.decision.trim(),
+            material: values.material || "Not specified",
+            interest: values.interest.length ? values.interest.join(", ") : "Not specified",
+            timeline: values.timeline || "Not specified",
+            _subject: `ResearchSat enquiry: ${values.org.trim()}`,
+            _replyto: values.email.trim(),
+            _template: "table",
+            _captcha: "false",
+            _honey: honey
+          }
+        : values;
+
       const res = await fetch(ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values)
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(body)
       });
       if (res.ok) {
         setSent("sent");
       } else {
-        setServerError("Something went wrong sending your message. Please email us directly.");
+        setFallbackReason("Direct submission did not succeed right now — your formatted enquiry is preserved below so nothing is lost.");
+        setSent("draft");
       }
     } catch {
-      setServerError("Something went wrong sending your message. Please email us directly.");
+      setFallbackReason("Direct submission could not reach the mail relay — your formatted enquiry is preserved below so nothing is lost.");
+      setSent("draft");
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const draftText = formatDraft(values);
+
+  const copyDraft = async () => {
+    try {
+      await navigator.clipboard.writeText(draftText);
+      setCopyStatus(`Copied to clipboard. Email it to ${CONTACT.email}.`);
+    } catch {
+      setCopyStatus("Select and copy the text above, or use Download text.");
+    }
+  };
+
+  const downloadDraft = () => {
+    const blob = new Blob([draftText], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "researchsat-enquiry.txt";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    setCopyStatus("Downloaded researchsat-enquiry.txt.");
   };
 
   if (sent) {
@@ -113,15 +168,26 @@ export function ContactForm() {
       <div className="page-enter">
         <section className="section" style={{ minHeight: "60vh" }}>
           <div className="wrap-tight">
-            <p className="eyebrow mb-3">{sent === "mail" ? "One more step" : "Enquiry received"}</p>
+            <p className="eyebrow mb-3">{sent === "draft" ? "One more step" : "Enquiry received"}</p>
             <div className="form-success">
-              {sent === "mail" ? (
+              {sent === "draft" ? (
                 <>
-                  <h2 style={{ fontSize: "clamp(1.6rem, 3vw, 2.4rem)" }}>Your email app should now be open with your enquiry.</h2>
+                  <h2 style={{ fontSize: "clamp(1.6rem, 3vw, 2.4rem)" }}>Your enquiry draft is ready to send.</h2>
                   <p>
-                    Press send there to reach our science team. If nothing opened, email us at{" "}
-                    <a href={"mailto:" + CONTACT.email} style={{ color: "var(--teal)", textDecoration: "underline", textUnderlineOffset: "3px" }}>{CONTACT.email}</a>.
+                    {fallbackReason ?? (
+                      <>
+                        Open your email app, copy the text below, or download it and send to{" "}
+                        <a href={"mailto:" + CONTACT.email} style={{ color: "var(--teal)", textDecoration: "underline", textUnderlineOffset: "3px" }}>{CONTACT.email}</a>.
+                      </>
+                    )}
                   </p>
+                  <pre className="ed-preview">{draftText}</pre>
+                  <div className="row">
+                    <a className="btn btn--primary" href={mailtoHref(values)}>Open email app</a>
+                    <button type="button" className="btn btn--ghost" onClick={copyDraft}>Copy enquiry</button>
+                    <button type="button" className="btn btn--ghost" onClick={downloadDraft}>Download text</button>
+                  </div>
+                  {copyStatus ? <p role="status" aria-live="polite" style={{ fontSize: "0.84rem", color: "var(--slate)" }}>{copyStatus}</p> : null}
                 </>
               ) : (
                 <>
@@ -135,6 +201,8 @@ export function ContactForm() {
                   className="btn btn--ghost"
                   onClick={() => {
                     setSent(false);
+                    setFallbackReason(null);
+                    setCopyStatus(null);
                     setValues(EMPTY);
                   }}
                 >
@@ -167,6 +235,16 @@ export function ContactForm() {
         <div className="wrap">
           <div className="split split--form" style={{ gap: "3.5rem" }}>
             <form onSubmit={submit} noValidate>
+              <input
+                type="text"
+                name="_honey"
+                value={honey}
+                onChange={(e) => setHoney(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", opacity: 0 }}
+              />
               <div className="form-grid">
                 <div className="field">
                   <label htmlFor="f-name">Name <span className="req">*</span></label>
@@ -220,7 +298,7 @@ export function ContactForm() {
                 <div className="field span2">
                   <label>Interested in</label>
                   <div className="checkrow" style={{ marginTop: "0.25rem" }}>
-                    {["MagRise", "ADI-Lab sub-orbital", "ADI-Lab ISS 2027", "Not sure yet"].map((o) => (
+                    {["MagRise", "ADI-Lab sub-orbital", "ADI-CellVoyage (ISS 2027)", "ADI-Lab ISS 2027", "Not sure yet"].map((o) => (
                       <label className="check" key={o}>
                         <input type="checkbox" checked={values.interest.includes(o)}
                           onChange={(e) => set("interest", e.target.checked ? [...values.interest, o] : values.interest.filter((x) => x !== o))} />
@@ -247,7 +325,6 @@ export function ContactForm() {
                   {submitting ? "Sending…" : "Send enquiry"}
                 </button>
               </div>
-              {serverError ? <p className="field-err mt-2" role="alert">{serverError}</p> : null}
               <p style={{ marginTop: "1rem", fontSize: "0.78rem", color: "var(--slate)", maxWidth: "58ch", lineHeight: 1.55 }}>
                 We sign confidentiality agreements before any technical detail is shared. Don’t send confidential data through this form.
               </p>

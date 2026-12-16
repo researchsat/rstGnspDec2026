@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CTABand } from "./CTABand";
+import { Honesty } from "./Honesty";
 import { SectionPlain } from "./Section";
-import { Tbc } from "./Tbc";
 import { Masthead } from "./Masthead";
 
 type Gate = { q: string; yes: string; no: string };
@@ -15,7 +15,6 @@ type Stage = {
   happens: string;
   receive: string;
   duration: string;
-  durationTbc?: boolean;
   gate: Gate | null;
 };
 
@@ -31,14 +30,14 @@ const STAGES: Stage[] = [
     n: "02", name: "Stage two", title: "MagRise screen",
     happens: "Your material runs under reduced effective gravity alongside 1 g controls.",
     receive: "Dataset, effect sizes, Gate 1 memo.",
-    duration: "confirm weeks", durationTbc: true,
+    duration: "Typically weeks — scoped to study design",
     gate: { q: "Does reduced effective gravity change the result?", yes: "Design a flight case.", no: "Stop, or redesign the hypothesis. The dataset is yours." }
   },
   {
     n: "03", name: "Stage three", title: "Flight design",
     happens: "We choose the conditions to fly, the controls and the analytics, and estimate expected value.",
     receive: "Flight plan, sample stability plan, go/no-go estimate.",
-    duration: "confirm weeks", durationTbc: true,
+    duration: "Scoped to mission and stability plan",
     gate: { q: "Is the predicted orbital effect large enough to change a decision?", yes: "Book a flight slot.", no: "Stay on the ground; use the MagRise data." }
   },
   {
@@ -52,7 +51,7 @@ const STAGES: Stage[] = [
     n: "05", name: "Stage five", title: "Decision package",
     happens: "Flight vs. ground analysis, concordance and agreement statistics, interpretation.",
     receive: "Report, raw data, recommendation, optional publication support.",
-    duration: "confirm weeks after return", durationTbc: true,
+    duration: "Following sample recovery and laboratory analysis",
     gate: null
   }
 ];
@@ -142,7 +141,7 @@ export function HowItWorksClient() {
                         <div>
                           <span className="case-field-k">Typical duration</span>
                           <p style={{ margin: 0, fontSize: "0.94rem", color: "var(--ink-70)" }}>
-                            {s.durationTbc ? <Tbc>{s.duration}</Tbc> : s.duration}
+                            {s.duration}
                           </p>
                         </div>
                         {s.gate ? (
@@ -178,12 +177,12 @@ export function HowItWorksClient() {
                 ["Confidentiality first", "NDA before technical detail. Confidentiality and IP ownership are set in a written agreement before any work starts."],
                 ["Agreed in advance", "The hypothesis, the measurement and what counts as a meaningful change are written down before any run."],
                 ["Regular updates", "At every stage, and a gate meeting before each spend decision."]
-              ].map(([t, d, tbc], i) => (
-                <div className="numrow" key={t as string}>
+              ].map(([t, d], i) => (
+                <div className="numrow" key={t}>
                   <div className="n">{String(i + 1).padStart(2, "0")}</div>
                   <div>
-                    <div className="t">{t as string}</div>
-                    <div className="d">{d as string} {tbc ? <Tbc>standard terms</Tbc> : null}</div>
+                    <div className="t">{t}</div>
+                    <div className="d">{d}</div>
                   </div>
                 </div>
               ))}
@@ -200,13 +199,19 @@ export function HowItWorksClient() {
                 "A named decision-maker for each gate."
               ].map((t, i) => (
                 <div key={i} style={{ display: "flex", gap: "0.7rem", alignItems: "baseline" }}>
-                  <svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true" style={{ flex: "none" }}><path d="M1 5l3.2 3.2L11 1.5" stroke="#107E7D" strokeWidth="1.5" fill="none" /></svg>
+                  <svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true" style={{ flex: "none" }}><path d="M1 5l3.2 3.2L11 1.5" stroke="var(--teal)" strokeWidth="1.5" fill="none" /></svg>
                   <span style={{ fontSize: "0.92rem", lineHeight: 1.55, color: "var(--ink-70)" }}>{t}</span>
                 </div>
               ))}
             </div>
           </div>
         </div>
+      </SectionPlain>
+
+      <SectionPlain tight>
+        <Honesty kicker="From R&D to earthbound GMP" title="How microgravity data transfers to terrestrial manufacturing">
+          ResearchSat produces decision-grade R&amp;D datasets rather than GMP release tests. Following the Merck pembrolizumab precedent, teams use microgravity to identify optimal crystallisation, particle-size or stability conditions and transfer those parameters back into existing terrestrial GMP manufacturing lines — while retaining ownership of samples, pre-existing IP and study-specific data under the signed agreement.
+        </Honesty>
       </SectionPlain>
 
       <CTABand line="The first gate is a conversation. It costs nothing." button="Start with a feasibility call" />

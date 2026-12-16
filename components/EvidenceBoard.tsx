@@ -104,19 +104,35 @@ function EvidenceInner() {
                   </thead>
                   <tbody>
                     {CASES.map((c) => (
-                      <tr
-                        key={c.id}
-                        style={{ cursor: "pointer" }}
-                        onClick={() => {
-                          setExpanded(c.id);
-                          const el = document.getElementById(c.id);
-                          if (el) {
-                            const y = el.getBoundingClientRect().top + window.scrollY - 150;
-                            window.scrollTo({ top: y, behavior: "smooth" });
-                          }
-                        }}
-                      >
-                        <td><strong>{c.n}. {c.org}:</strong> {c.title.toLowerCase()}</td>
+                      <tr key={c.id}>
+                        <td>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEnvFilter("all");
+                              setIndFilter("all");
+                              setShowAll(true);
+                              setExpanded(c.id);
+                              setTimeout(() => {
+                                const el = document.getElementById(c.id);
+                                if (el) {
+                                  const y = el.getBoundingClientRect().top + window.scrollY - 150;
+                                  window.scrollTo({ top: y, behavior: "smooth" });
+                                }
+                              }, 40);
+                            }}
+                            style={{
+                              background: "none",
+                              border: 0,
+                              padding: 0,
+                              textAlign: "left",
+                              cursor: "pointer",
+                              color: "inherit"
+                            }}
+                          >
+                            <strong>{c.n}. {c.org}:</strong> {c.title.toLowerCase()}
+                          </button>
+                        </td>
                         <td className="num-cell">{c.year}</td>
                         <td>{c.env.map((e) => ENV_LABELS[e]).join(", ")}</td>
                         <td>{c.industry}</td>

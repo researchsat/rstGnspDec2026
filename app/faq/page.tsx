@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { FaqClient } from "@/components/FaqClient";
 import { JsonLd } from "@/components/JsonLd";
-import { faqPageSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqPageSchema } from "@/lib/schema";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta(
@@ -14,6 +14,7 @@ export default function FaqPage() {
   return (
     <>
       <JsonLd data={faqPageSchema()} />
+      <JsonLd data={breadcrumbSchema([["Home", "/"], ["FAQ", "/faq"]])} />
       <FaqClient />
     </>
   );

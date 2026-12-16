@@ -10,6 +10,7 @@ import { CONTACT } from "@/lib/data";
 const PRIMARY: [string, string][] = [
   ["Why Space", "/why-space"],
   ["Evidence", "/evidence"],
+  ["Flight Heritage", "/flight-heritage"],
   ["About", "/about"]
 ];
 
@@ -17,8 +18,10 @@ const MENU: { group: string; links: [label: string, href: string, note?: string]
   {
     group: "Services",
     links: [
-      // MagRise (/magrise) and ADI-Lab (/adi-lab) are hidden until their details are confirmed.
-      // To restore: rename app/_magrise and app/_adi-lab back, and re-add the links here, in Footer.tsx and in app/sitemap.ts.
+      // ADI-Lab (/adi-lab) is hidden until its details are confirmed.
+      // To restore: rename app/_adi-lab back, and re-add the link here, in Footer.tsx and in app/sitemap.ts.
+      ["MagRise", "/magrise", "Ground screening · RPM"],
+      ["ADI-CellVoyage", "/adi-cellvoyage", "ISS biology · Aug 2027"],
       ["How It Works", "/how-it-works"],
       ["Applications", "/applications"],
       ["First Mission", "/first-mission"]
@@ -38,6 +41,7 @@ const MENU: { group: string; links: [label: string, href: string, note?: string]
     group: "Company",
     links: [
       ["About", "/about"],
+      ["Flight Heritage", "/flight-heritage", "Three suborbital flights"],
       ["Contact", "/contact"]
     ]
   }

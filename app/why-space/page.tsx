@@ -4,11 +4,12 @@ import { ENVIRONMENTS } from "@/lib/environments";
 import { EnvDiagram } from "@/components/EnvDiagram";
 import { SectionPlain } from "@/components/Section";
 import { Honesty } from "@/components/Honesty";
-import { Tbc } from "@/components/Tbc";
 import { CTABand } from "@/components/CTABand";
 import { pageMeta } from "@/lib/seo";
 import { Masthead } from "@/components/Masthead";
 import { Media } from "@/components/Media";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = pageMeta(
   "why-space",
@@ -19,6 +20,7 @@ export const metadata: Metadata = pageMeta(
 export default function WhySpacePage() {
   return (
     <div className="page-enter">
+      <JsonLd data={breadcrumbSchema([["Home", "/"], ["Why Space", "/why-space"]])} />
       <Masthead
         kicker="Five conditions of low Earth orbit"
         title="Why space? Because some variables can only be switched off in orbit."
@@ -101,7 +103,7 @@ export default function WhySpacePage() {
                     <div>
                       <span className="case-field-k">Availability</span>
                       <p className="body" style={{ margin: 0, fontSize: "0.87rem" }}>
-                        {e.avail} {e.availTbc ? <Tbc>confirm</Tbc> : null}
+                        {e.avail}
                       </p>
                     </div>
                   </div>

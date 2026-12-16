@@ -37,7 +37,7 @@ export const ENVIRONMENTS: Environment[] = [
     worth: "Accurate thermophysical data (surface tension, viscosity, density) for liquid alloys, which feed casting, welding and additive-manufacturing simulations. Deep undercooling for studying how and when crystals start, and access to metastable phases.",
     ground: "Electromagnetic and electrostatic levitators on Earth work for short times and small samples, but the strong fields needed to fight gravity also stir the melt.",
     evidence: [["ESA ISS-EML and ThermoLab", "esa-eml"], ["Flawless Photonics ZBLAN fibre", "zblan-fibre"]],
-    avail: "Through partner facilities.", availTbc: true
+    avail: "Accessed via partner facilities (not operated in-house)."
   },
   {
     id: "vacuum", num: "04", title: "Ultra-high vacuum at scale",
@@ -46,7 +46,7 @@ export const ENVIRONMENTS: Environment[] = [
     worth: "The honest case is not “lower than Earth” but “large and wall-free”: effectively unlimited pumping speed over a large area, which matters for thin-film growth and surface science at scale.",
     ground: "Excellent and cheaper for most work. This is a niche, long-horizon capability.",
     evidence: [["NASA Wake Shield Facility, 1994–1996", "wake-shield"]],
-    avail: "Not offered today. Listed for completeness.", availTbc: true
+    avail: "Not offered today. Listed for completeness."
   },
   {
     id: "unloading", num: "05", title: "Mechanical unloading",
@@ -55,6 +55,6 @@ export const ENVIRONMENTS: Environment[] = [
     worth: "An accelerated, reversible model for testing treatments; 3D tissue formation without scaffolds; stem cells that may expand with less unwanted differentiation.",
     ground: "Hindlimb unloading in animals, random positioning machines and clinostats. Useful, but each adds its own artefacts, and results should be checked in real microgravity.",
     evidence: [["Amgen bone antibodies", "amgen-bone"], ["iPSC-derived cardiomyocytes on the ISS", "stem-cells"], ["Cancer spheroid research", "stem-cells"]],
-    avail: "ADI-Lab (orbit); random positioning on the ground.", availTbc: true
+    avail: "MagRise ground simulation (RPM) and ADI-Lab / ADI-CellVoyage (orbit)."
   }
 ];

@@ -2,11 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionPlain } from "@/components/Section";
 import { Accordion } from "@/components/Accordion";
-import { Tbc } from "@/components/Tbc";
 import { CTABand } from "@/components/CTABand";
 import { pageMeta } from "@/lib/seo";
 import { Masthead } from "@/components/Masthead";
 import { Media } from "@/components/Media";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, faqListSchema } from "@/lib/schema";
+
+const FIRST_MISSION_FAQS = [
+  { q: "Do I need a space background?", a: "No. You bring the material and the question. We bring the flight and microgravity science." },
+  { q: "Is this just for big pharma?", a: "No. Several of the results on our Evidence page came from start-ups, including LambdaVision and Flawless Photonics." },
+  { q: "What if the result is negative?", a: "You get a documented, controlled answer that stops you spending on a dead end. That is a result." },
+  { q: "Can I fly just for marketing?", a: "We will help you find a real question first. If there is none, we will tell you, because a mission with no data does not help your credibility." },
+  { q: "How long does a first program take?", a: "A MagRise screen takes weeks. An orbital mission depends on the flight schedule, typically months." }
+];
 
 export const metadata: Metadata = pageMeta(
   "first-mission",
@@ -17,6 +26,8 @@ export const metadata: Metadata = pageMeta(
 export default function FirstMissionPage() {
   return (
     <div className="page-enter">
+      <JsonLd data={breadcrumbSchema([["Home", "/"], ["First Mission", "/first-mission"]])} />
+      <JsonLd data={faqListSchema(FIRST_MISSION_FAQS)} />
       <Masthead
         kicker="For first-time innovators"
         title="Curious about space research? Start with a question, not a rocket."
@@ -66,7 +77,7 @@ export default function FirstMissionPage() {
           <div>
             <div className="row-between mb-4">
               <h2>Your mission brief, in five questions</h2>
-              <span className="chip chip--ghost">One-page PDF <Tbc>asset</Tbc></span>
+              <span className="chip chip--ghost">Template shared on feasibility call</span>
             </div>
             <div style={{ display: "grid", gap: "1px", background: "var(--rule)", border: "1px solid var(--rule)" }}>
               {[
@@ -107,7 +118,7 @@ export default function FirstMissionPage() {
                 "Where justified: a patent filing strategy, a conference abstract or paper, a grant application"
               ].map((t, i) => (
                 <div key={i} style={{ display: "flex", gap: "0.7rem", alignItems: "baseline" }}>
-                  <svg width="13" height="10" viewBox="0 0 13 10" aria-hidden="true" style={{ flex: "none" }}><path d="M1 5.2l3.4 3.3L12 1.4" stroke="#107E7D" strokeWidth="1.6" fill="none" /></svg>
+                  <svg width="13" height="10" viewBox="0 0 13 10" aria-hidden="true" style={{ flex: "none" }}><path d="M1 5.2l3.4 3.3L12 1.4" stroke="var(--teal)" strokeWidth="1.6" fill="none" /></svg>
                   <span style={{ fontSize: "0.95rem", lineHeight: 1.55, color: "var(--ink-70)" }}>{t}</span>
                 </div>
               ))}
@@ -169,13 +180,7 @@ export default function FirstMissionPage() {
           <div className="gutter-label"><span className="num">05</span>Questions</div>
           <div>
             <h2 className="mb-4">For first-timers</h2>
-            <Accordion name="fm" items={[
-              { q: "Do I need a space background?", a: "No. You bring the material and the question. We bring the flight and microgravity science." },
-              { q: "Is this just for big pharma?", a: "No. Several of the results on our Evidence page came from start-ups, including LambdaVision and Flawless Photonics." },
-              { q: "What if the result is negative?", a: "You get a documented, controlled answer that stops you spending on a dead end. That is a result." },
-              { q: "Can I fly just for marketing?", a: "We will help you find a real question first. If there is none, we will tell you, because a mission with no data does not help your credibility." },
-              { q: "How long does a first program take?", a: "A MagRise screen takes weeks. An orbital mission depends on the flight schedule, typically months." }
-            ]} />
+            <Accordion name="fm" items={FIRST_MISSION_FAQS} />
           </div>
         </div>
       </SectionPlain>

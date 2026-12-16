@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { RichPart } from "@/lib/data";
 import { Rich } from "./Rich";
-import { Tbc } from "./Tbc";
 import { CTABand } from "./CTABand";
 import { Masthead } from "./Masthead";
 import { Plate } from "./Media";
@@ -16,7 +15,7 @@ type AppDef = {
   title: string;
   body: RichPart[][];
   questions: string[];
-  measures: [string, boolean][];
+  measures: string;
   evidence: [string, string][];
   ground?: string;
   good: string;
@@ -37,7 +36,7 @@ const APPLICATIONS: AppDef[] = [
       "How much of the aggregation we see is gravity-driven?",
       "Is the formulation’s behaviour on the ground a fair predictor of its intrinsic stability?"
     ],
-    measures: [["Particle-size distribution, crystal habit and yield, monomer content, sub-visible particles, turbidity, viscosity.", true]],
+    measures: "Particle-size distribution, crystal habit and yield, monomer content, sub-visible particles, turbidity and viscosity — measured via partner laboratories.",
     evidence: [["Merck pembrolizumab", "merck-pembrolizumab"]],
     good: "Antibodies, fusion proteins or enzymes with a concentration or viscosity problem; programs considering crystalline suspensions; teams that need to separate gravity effects from intrinsic instability.",
     poor: "Molecules whose instability is clearly chemical (oxidation, deamidation); programs where a standard excipient screen has not yet been run.",
@@ -54,7 +53,7 @@ const APPLICATIONS: AppDef[] = [
       "Can we grow larger, cleaner single crystals for structure determination?",
       "Does a metastable form survive the trip and stay stable on return?"
     ],
-    measures: [["XRPD, DSC, microscopy, particle size and, through partners, single-crystal diffraction.", true]],
+    measures: "XRPD, DSC, microscopy, particle size and single-crystal diffraction via partner laboratories.",
     evidence: [["Varda ritonavir", "varda-ritonavir"], ["JAXA H-PGDS", "jaxa-hpgds"]],
     good: "Compounds with a crowded or unstable form landscape; structure-based design programs stuck on crystal quality; lifecycle teams exploring new forms.",
     poor: "Compounds with a single, robust form and no structure bottleneck.",
@@ -71,9 +70,9 @@ const APPLICATIONS: AppDef[] = [
       "Does microgravity change proliferation, differentiation or drug response?",
       "Is a faster bone or muscle-loss model useful for our candidate?"
     ],
-    measures: [["Imaging, viability, gene expression and other assays agreed per program.", true]],
+    measures: "In-house optical/sensor logging, with viability, gene expression and specialist assays via partner laboratories (including RMIT Microscopy & Microanalysis Facility).",
     evidence: [["Stem cells and cardiomyocytes", "stem-cells"], ["Amgen bone", "amgen-bone"]],
-    ground: "Magnetic levitation is not always a fair simulation for living cells. For cell work we may recommend a random positioning machine on the ground or go straight to orbit.",
+    ground: "Magnetic levitation is not always a fair simulation for living cells. For cell work we use RPM-based ground simulation on MagRise or proceed to orbital flights via ADI-CellVoyage / ADI-Lab.",
     good: "3D model development, mechanobiology, musculoskeletal and cardiovascular targets.",
     poor: "Assays that need constant medium exchange or handling that cannot be automated.",
     image: ["/images/site/researchsat-microfluidic-chip-assembly.webp", "A ResearchSat microfluidic chip assembly for cell experiments in flight", "ResearchSat microfluidic chip assembly for automated cell experiments."]
@@ -90,7 +89,7 @@ const APPLICATIONS: AppDef[] = [
       "Does our glass or fibre crystallise less in microgravity?",
       "How stable is our colloid without settling?"
     ],
-    measures: [["Microstructure (grain size and morphology), solidification parameters, thermophysical properties via partner facilities, colloid structure and ageing.", true]],
+    measures: "Microstructure, solidification parameters, thermophysical properties and colloid ageing via partner facilities.",
     evidence: [["ESA CETSOL", "esa-cetsol"], ["ESA ISS-EML", "esa-eml"], ["ZBLAN fibre", "zblan-fibre"], ["P&G colloids", "pg-colloids"]],
     good: "Alloy developers calibrating solidification models; specialty-glass and fibre makers; consumer-product formulators with shelf-life problems.",
     poor: "Bulk structural production where ground processes already meet spec.",
@@ -166,7 +165,7 @@ export function ApplicationsClient() {
                   <div className="mt-5">
                     <span className="case-field-k">What we measure</span>
                     <p style={{ margin: 0, fontSize: "0.92rem", lineHeight: 1.6, color: "var(--ink-70)" }}>
-                      {a.measures[0][0]} {a.measures[0][1] ? <Tbc>in-house vs. partner</Tbc> : null}
+                      {a.measures}
                     </p>
                   </div>
 
@@ -185,7 +184,7 @@ export function ApplicationsClient() {
                     <div className="mt-4" style={{ borderLeft: "2px solid var(--mint)", paddingLeft: "0.85rem" }}>
                       <span className="case-field-k">Ground stage note</span>
                       <p style={{ margin: 0, fontSize: "0.88rem", lineHeight: 1.55, color: "var(--ink-55)" }}>
-                        {a.ground} <Tbc>RPM service status</Tbc>
+                        {a.ground}
                       </p>
                     </div>
                   ) : null}
@@ -198,14 +197,14 @@ export function ApplicationsClient() {
                   <div style={{ display: "grid", gap: "1px", background: "var(--rule)", border: "1px solid var(--rule)" }}>
                     <div style={{ background: "var(--paper)", padding: "1.25rem" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.6rem" }}>
-                        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5.4" fill="none" stroke="#107E7D" strokeWidth="1" /><path d="M3.6 6.1l1.7 1.7L8.6 4.4" stroke="#107E7D" strokeWidth="1.3" fill="none" /></svg>
+                        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5.4" fill="none" stroke="var(--teal)" strokeWidth="1" /><path d="M3.6 6.1l1.7 1.7L8.6 4.4" stroke="var(--teal)" strokeWidth="1.3" fill="none" /></svg>
                         <span className="case-field-k" style={{ margin: 0, color: "var(--teal)" }}>Good fit</span>
                       </div>
                       <p style={{ margin: 0, fontSize: "0.9rem", lineHeight: 1.6, color: "var(--ink-70)" }}>{a.good}</p>
                     </div>
                     <div style={{ background: "var(--band)", padding: "1.25rem" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.6rem" }}>
-                        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5.4" fill="none" stroke="#687E7C" strokeWidth="1" /><path d="M3.8 3.8l4.4 4.4M8.2 3.8L3.8 8.2" stroke="#687E7C" strokeWidth="1.2" /></svg>
+                        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5.4" fill="none" stroke="var(--slate)" strokeWidth="1" /><path d="M3.8 3.8l4.4 4.4M8.2 3.8L3.8 8.2" stroke="var(--slate)" strokeWidth="1.2" /></svg>
                         <span className="case-field-k" style={{ margin: 0 }}>Poor fit</span>
                       </div>
                       <p style={{ margin: 0, fontSize: "0.9rem", lineHeight: 1.6, color: "var(--ink-55)" }}>{a.poor}</p>

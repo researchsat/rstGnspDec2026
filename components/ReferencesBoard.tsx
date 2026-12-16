@@ -4,20 +4,7 @@ import { Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { CLAIMS, SOURCES } from "@/lib/data";
 import { CTABand } from "./CTABand";
-import { SectionPlain } from "./Section";
 import { Masthead } from "./Masthead";
-
-const BEFORE_LAUNCH = [
-  "ISS mission carrier or name (August 2027 target confirmed)",
-  "MagRise and ADI-Lab specifications tables",
-  "Typical durations for MagRise options, flight design and the decision package",
-  "Analytics in-house vs. partner",
-  "RPM ground service status (affects Why Space and Applications)",
-  "Container-free and vacuum availability through partners, or remove those availability chips",
-  "Team bio wording, and legal review of the privacy policy and terms pages",
-  "Whether to publish starting prices",
-  "Image licences for NASA, ISS National Lab and Merck images"
-];
 
 function ReferencesInner() {
   const searchParams = useSearchParams();
@@ -111,26 +98,6 @@ function ReferencesInner() {
           </div>
         </div>
       </section>
-
-      <SectionPlain>
-        <div className="gutter">
-          <div className="gutter-label"><span className="num">C</span>Before launch</div>
-          <div>
-            <h2 className="mb-3" style={{ maxWidth: "22ch" }}>Nine things still to confirm</h2>
-            <p className="body measure mb-4">
-              Every item below is marked on the site with a red ◆ marker. None of them should ship without a verified value.
-            </p>
-            <div style={{ display: "grid", gap: "0.6rem" }}>
-              {BEFORE_LAUNCH.map((t, i) => (
-                <label key={i} style={{ display: "grid", gridTemplateColumns: "1.2rem minmax(0,1fr)", gap: "0.7rem", alignItems: "baseline", paddingBottom: "0.6rem", borderBottom: "1px solid var(--rule-soft)", cursor: "default" }}>
-                  <input type="checkbox" style={{ accentColor: "var(--teal)", width: "13px", height: "13px", minHeight: 0 }} />
-                  <span style={{ fontSize: "0.92rem", lineHeight: 1.55, color: "var(--ink-70)" }}>{t}</span>
-                </label>
-              ))}
-            </div>
-          </div>
-        </div>
-      </SectionPlain>
 
       <CTABand line="Any claim without a source should not be on the site." button="Book a feasibility call" />
     </div>

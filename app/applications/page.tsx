@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ApplicationsClient } from "@/components/ApplicationsClient";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta(
@@ -9,5 +11,10 @@ export const metadata: Metadata = pageMeta(
 );
 
 export default function ApplicationsPage() {
-  return <ApplicationsClient />;
+  return (
+    <>
+      <JsonLd data={breadcrumbSchema([["Home", "/"], ["Applications", "/applications"]])} />
+      <ApplicationsClient />
+    </>
+  );
 }

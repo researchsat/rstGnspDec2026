@@ -5,7 +5,7 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
 import { JsonLd } from "@/components/JsonLd";
-import { organizationSchema } from "@/lib/schema";
+import { organizationSchema, webSiteSchema } from "@/lib/schema";
 import { SITE } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -34,9 +34,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         {/* Sets light or dark before first paint (see lib/theme.ts). */}
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+        <link rel="preload" href="/assets/fonts/SourceSerif-300.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
+        <link rel="preload" href="/assets/fonts/PublicSans-400.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
+        <link rel="preload" href="/assets/fonts/PlexMono-400.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary" />
       </head>
       <body className="type-journal density-compact accent-red">
         <JsonLd data={organizationSchema()} />
+        <JsonLd data={webSiteSchema()} />
         <a className="skip" href="#main">Skip to content</a>
         <Nav />
         <main id="main">{children}</main>

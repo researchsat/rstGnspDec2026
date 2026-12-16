@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta(
@@ -9,5 +11,10 @@ export const metadata: Metadata = pageMeta(
 );
 
 export default function ContactPage() {
-  return <ContactForm />;
+  return (
+    <>
+      <JsonLd data={breadcrumbSchema([["Home", "/"], ["Contact", "/contact"]])} />
+      <ContactForm />
+    </>
+  );
 }

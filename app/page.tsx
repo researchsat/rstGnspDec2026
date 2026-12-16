@@ -61,6 +61,58 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="stat-strip" aria-label="ResearchSat flight proof">
+        <div className="wrap">
+          <div className="stat-strip-grid">
+            <div className="stat-strip-item">
+              <span className="stat-strip-k">Flight heritage</span>
+              <strong className="stat-strip-v">3 suborbital flights + UDAAN</strong>
+              <span className="stat-strip-s">
+                Esrange, Sweden &amp; 25 km balloon ·{" "}
+                <Link href="/flight-heritage" style={{ color: "var(--teal)", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+                  See missions
+                </Link>
+              </span>
+            </div>
+            <div className="stat-strip-item">
+              <span className="stat-strip-k">Peer-reviewed</span>
+              <strong className="stat-strip-v">npj Microgravity</strong>
+              <span className="stat-strip-s">
+                Published Oct 2025 with RMIT ·{" "}
+                <a
+                  href="https://doi.org/10.1038/s41526-025-00526-4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: "var(--teal)", textDecoration: "underline", textUnderlineOffset: "3px" }}
+                >
+                  Read paper ↗
+                </a>
+              </span>
+            </div>
+            <div className="stat-strip-item">
+              <span className="stat-strip-k">ISS mission</span>
+              <strong className="stat-strip-v">August 2027</strong>
+              <span className="stat-strip-s">
+                ADI-CellVoyage biological flights ·{" "}
+                <Link href="/adi-cellvoyage" style={{ color: "var(--teal)", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+                  Explore service
+                </Link>
+              </span>
+            </div>
+            <div className="stat-strip-item">
+              <span className="stat-strip-k">Ground stage</span>
+              <strong className="stat-strip-v">MagRise (RPM)</strong>
+              <span className="stat-strip-s">
+                Screen on Earth before flight ·{" "}
+                <Link href="/magrise" style={{ color: "var(--teal)", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+                  View specs
+                </Link>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <SectionPlain rule>
         <Media
           image="/images/generated/gen-water-sphere-macro.jpg"
@@ -249,11 +301,16 @@ export default function HomePage() {
         >
           <h2 style={{ maxWidth: "18ch" }}>Built in Adelaide, flown since 2022</h2>
           <p className="body measure">
-            ResearchSat is based in Adelaide, South Australia. Our payloads have flown four times since 2022: UDAAN to 25 km, ADI-Alpha and ADI-Beta on sub-orbital rockets, and an external materials panel on SSC’s SubOrbital Express 5 in May 2026. Our first ISS mission is targeting August 2027. Founded in 2018 by aerospace engineers and materials scientists.
+            ResearchSat is based in Adelaide, South Australia. Our payloads have flown from Esrange and in atmospheric trials since 2022: the UDAAN atmospheric balloon flight to 25 km, followed by three suborbital rocket campaigns — ADI-Alpha, MAPHEUS-14 with RMIT University, and an external materials panel with Ablano on SSC’s SubOrbital Express 5 in May 2026. Our planned ISS mission (including ADI-CellVoyage) targets August 2027. Founded in 2018 by aerospace engineers and materials scientists.
           </p>
-          <p className="mt-4">
+          <p className="body measure mt-3" style={{ fontSize: "0.92rem", color: "var(--slate)" }}>
+            Operating from Adelaide combines global flight access (Esrange, Sweden and the ISS) with Australia’s R&amp;D ecosystem — eligible Australian entities can offset R&amp;D expenditure via the Federal R&amp;D Tax Incentive, Industry Growth Program, or South Australian Space Industry Centre grants.
+          </p>
+          <div className="row mt-4" style={{ gap: "1.25rem" }}>
             <Link className="link-arrow" href="/about">About the company <span className="arw">→</span></Link>
-          </p>
+            <Link className="link-arrow" href="/flight-heritage">See flight heritage <span className="arw">→</span></Link>
+            <Link className="link-arrow" href="/adi-cellvoyage">ADI-CellVoyage (ISS 2027) <span className="arw">→</span></Link>
+          </div>
         </Media>
       </SectionPlain>
 

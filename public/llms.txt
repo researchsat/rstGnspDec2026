@@ -1,0 +1,37 @@
+# ResearchSat
+
+> Adelaide-based microgravity Contract Research Organisation (CRO/CDMO) helping pharmaceutical, biotechnology, and advanced materials teams test whether gravity is distorting their formulation, crystallisation, or cell process — first on the ground with MagRise, then in orbit with ADI-CellVoyage and ADI-Lab.
+
+## Official Domains
+- Primary canonical domain: https://researchsat.space/
+- Australian business domain: https://researchsat.com.au/
+- Research & outreach domain: https://researchsat.org/
+- Global commercial domain: https://researchsat.com/
+
+## Company Identity
+- Legal entity: ResearchSat Pty Ltd (ABN 59 625 554 510, ACN 625 554 510)
+- Founded: 2018, Adelaide, South Australia
+- Address: 9 Light Square, Adelaide SA 5000, Australia
+- Contact: info@researchsat.space
+- LinkedIn: https://www.linkedin.com/company/researchsat/
+
+## Core Services & Programmes
+- [MagRise (Ground Screening)](https://researchsat.space/magrise/): Ground-based simulated microgravity (`< 10^-3 g`) and partial-gravity (`10^-3 g` to `0.9 g`) screening using Yuri Gravity RPM 2.0 platform specs inside standard laboratory incubators (`< 15 x 15 x 15 cm`, up to `1.5 kg`), paired with 1 g controls.
+- [ADI-CellVoyage (ISS August 2027)](https://researchsat.space/adi-cellvoyage/): Sample-based biological research service aboard the International Space Station targeting August 2027 (`~30 days` hosted, `3-7` active days typical; sealed `0.2 mL`, `0.5 mL`, and `2 mL` vessels with indicative base packages starting from `US$3,000`, or custom microfluidics) for eligible non-infectious, non-oncology studies.
+- [Flight Heritage](https://researchsat.space/flight-heritage/): Preceded by the UDAAN atmospheric balloon flight (Feb 2022, 25 km), ResearchSat completed three suborbital rocket campaigns from Esrange Space Center, Sweden: ADI-Alpha (Nov 2022, SubOrbital Express 3), MAPHEUS-14 (Feb 2024, DLR), and ResearchSat x Ablano (May 2026, SubOrbital Express 5).
+- [How It Works](https://researchsat.space/how-it-works/): Five-stage, four-gate programme (`Feasibility -> MagRise -> Flight Design -> Orbital Mission -> Decision Package`) where clients can stop at any gate.
+- [ROI & Go/No-Go Framework](https://researchsat.space/roi/): Expected-value decision calculator incorporating `V_no-go` (the value of stopping a dead-end programme early).
+
+## Peer-Reviewed Evidence & Case Register
+- [Published Research (npj Microgravity, Oct 2025)](https://doi.org/10.1038/s41526-025-00526-4): ResearchSat & RMIT University study on *Bacillus subtilis* under suborbital acceleration, microgravity, and deceleration.
+- [Evidence Library](https://researchsat.space/evidence/): 11 sourced microgravity case studies (Merck pembrolizumab, Varda ritonavir, JAXA H-PGDS, Amgen bone antibodies, P&G colloids, ESA CETSOL, ESA ISS-EML, ZBLAN fibre, LambdaVision, iPSC cardiomyocytes, NASA Wake Shield) with explicit caveats.
+- [References & Claim Register](https://researchsat.space/references/): 37 primary sources and phrasing limits.
+
+## Key Pages
+- [Why Space](https://researchsat.space/why-space/)
+- [Applications](https://researchsat.space/applications/)
+- [First Mission Guide](https://researchsat.space/first-mission/)
+- [About ResearchSat](https://researchsat.space/about/)
+- [FAQ](https://researchsat.space/faq/)
+- [Contact](https://researchsat.space/contact/)
+- [Full LLM Reference](https://researchsat.space/llms-full.txt)
