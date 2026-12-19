@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/why-space", 0.9],
     ["/evidence", 0.9],
     ["/adi-cellvoyage", 0.9],
+    ["/adi-cellvoyage/explorer", 0.8],
     ["/flight-heritage", 0.8],
     ["/magrise", 0.8],
     ["/roi", 0.8],

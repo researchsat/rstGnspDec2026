@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CellVoyage · Microfluidic chip explorer</title>
+<style>/*CSS*/</style></head><body>
+<header>
+ <div class="brand"><svg viewBox="0 0 38 38" width="36" height="36" fill="none" stroke="#52dfeb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m2 14 22-11 12 6-22 11z"/><path d="m2 20 12 6 22-11M2 26l12 6 22-11" opacity=".76"/><path d="m11 14 6-3 5 1 5-2" stroke="#e0fcff" stroke-width="1.5"/></svg>CellVoyage</div>
+ <span class="maker">ResearchSat</span><div class="spacer"></div>
+ <button class="plain" id="help" title="Viewer guide and shortcuts" aria-label="Viewer guide and shortcuts"><i data-i="help"></i><span>Guide</span></button>
+ <button id="export" class="action" title="Save the current view without labels"><i data-i="download"></i><span>Export PNG</span></button>
+</header>
+<main>
+ <section class="stage" aria-label="3D chip viewer">
+  <div id="area">
+   <canvas tabindex="0" aria-label="3D model. Drag to rotate, scroll to zoom or select a feature to inspect it."></canvas>
+   <img id="fallback" hidden alt="Rendered view of the chip">
+   <div id="markers"></div>
+  </div>
+  <div class="heading"><div id="kicker"></div><h1></h1><div class="subtitle"></div></div>
+  <div class="views">
+   <div class="group"><button data-view="angled" title="Perspective view" aria-label="Perspective view"><i data-i="cube"></i><span>3D</span></button><button data-view="top" title="View from above" aria-label="View from above"><i data-i="top"></i><span>Top</span></button><button id="explode" title="Separate or assemble the layers"><i data-i="layers"></i><span>Explode</span></button></div>
+   <button class="icon" id="expand" title="Expand viewer" aria-label="Expand viewer"><i data-i="max"></i></button>
+  </div>
+  <div id="hint"></div>
+  <div id="featured" hidden><button class="mini" id="back"><i data-i="back"></i>All features</button><strong id="featureName"></strong><p id="featureText"></p><div id="featureFacts"></div></div>
+  <div class="transport">
+   <div class="group" id="timebar">
+    <button id="play" aria-label="Pause animation" title="Pause animation"><i data-i="pause"></i></button>
+    <span id="motion">Flow</span>
+    <span class="pulsebars" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span>
+    <button id="rate" title="Change playback speed" aria-label="Change playback speed">1×</button>
+   </div>
+   <button class="icon" id="labels" title="Toggle feature labels" aria-label="Toggle feature labels"><i data-i="tag"></i><span>Labels</span></button>
+   <div class="spacer"></div>
+   <div class="group" id="zoom"><button id="out" title="Zoom out" aria-label="Zoom out"><i data-i="minus"></i></button><button id="in" title="Zoom in" aria-label="Zoom in"><i data-i="plus"></i></button><button id="home" title="Reset view" aria-label="Reset view"><i data-i="reset"></i></button></div>
+  </div>
+ </section>
+ <aside>
+  <div class="tabs"><button id="details"><i data-i="focus"></i>Inspector</button><button id="layers"><i data-i="layers"></i>Layers</button></div>
+  <div class="wrap">
+   <div id="panel"></div>
+   <div id="structure" hidden></div>
+  </div>
+ </aside>
+</main>
+<nav id="rack" aria-label="Select a microfluidic chip"></nav>
+<dialog id="guide"><div class="dialoghead"><h2>Exploring the chips</h2><button class="icon" id="close" aria-label="Close guide"><i data-i="close"></i></button></div>
+<p>Pick a chip from the strip. Select a label or a part of the model to focus on it. Use the Inspector to move between features.</p>
+<div class="keys"><div>Rotate<kbd>Drag</kbd></div><div>Zoom<kbd>Scroll or pinch</kbd></div><div>Pan<kbd>Right-drag or two fingers</kbd></div><div>Switch chips<kbd>← &nbsp; →</kbd></div><div>Play or pause<kbd>Space</kbd></div><div>Explode layers<kbd>E</kbd></div><div>Reset view<kbd>R</kbd></div><div>Leave focus or expanded view<kbd>Esc</kbd></div></div>
+<h3>Reading the model</h3>
+<p>Each 75 × 25 mm glass slide represents a concept from the CellVoyage design research report (§§2.1–2.7) and the ResearchSat strategy brief of 18 December 2026. Perfusion and Multiculture show a representative circuit. Protein shows six capillaries grouped into three pairs.</p>
+<p>Dimensions in the inspector are nominal. Layer thickness, paths, fittings and microscopic features are stylised for visibility. Tracers and colour fronts show the transport concept at an illustrative speed. No flow simulation, performance prediction or flight qualification is implied.</p>
+<p>Export PNG saves the current camera view and visible layers without interface labels. All seven models run locally with Three.js and WebGL 2.</p>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script type="application/json" id="images">{"thumbs":["_IMG0_","_IMG1_","_IMG2_","_IMG3_","_IMG4_","_IMG5_","_IMG6_"],"stills":["_STILL0_","_STILL1_","_STILL2_","_STILL3_","_STILL4_","_STILL5_","_STILL6_"]}</script>
+<script>/*APP*/</script>
+<!--
+/*LIC*/
+-->
+</body></html>

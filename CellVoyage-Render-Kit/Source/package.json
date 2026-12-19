@@ -1,0 +1,9 @@
+{
+  "name": "cellvoyage-explorer",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Interactive Three.js viewer for the seven ResearchSat CellVoyage slide concepts",
+  "scripts": {"build": "node build.cjs"},
+  "dependencies": {"three": "0.174.0"},
+  "devDependencies": {"esbuild": "0.25.12"}
+}

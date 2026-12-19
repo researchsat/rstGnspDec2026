@@ -22,6 +22,7 @@ const MENU: { group: string; links: [label: string, href: string, note?: string]
       // To restore: rename app/_adi-lab back, and re-add the link here, in Footer.tsx and in app/sitemap.ts.
       ["MagRise", "/magrise", "Ground screening · RPM"],
       ["ADI-CellVoyage", "/adi-cellvoyage", "ISS biology · Aug 2027"],
+      ["CellVoyage 3D Explorer", "/adi-cellvoyage/explorer", "7 microfluidic slides · 3D"],
       ["How It Works", "/how-it-works"],
       ["Applications", "/applications"],
       ["First Mission", "/first-mission"]

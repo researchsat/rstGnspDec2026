@@ -9,6 +9,7 @@ import { SectionPlain } from "@/components/Section";
 import { Plate } from "@/components/Media";
 import { Honesty } from "@/components/Honesty";
 import { Accordion } from "@/components/Accordion";
+import { CellVoyageExplorer } from "@/components/CellVoyageExplorer";
 import { CONTACT } from "@/lib/data";
 import { ADI_CELLVOYAGE_FAQS } from "@/lib/adi-cellvoyage-faq";
 
@@ -235,6 +236,16 @@ export function AdiCellVoyageClient() {
     setHandling((prev) =>
       prev.trim() ? prev : "Please share the ADI-CellVoyage Researcher Specification (CV-RS-01 Rev 1.0) and study input checklist."
     );
+    document.getElementById("enquire")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const enquireChip = (chipId: string, subtitle: string) => {
+    setSelectedPkg("custom");
+    setHandling((prev) => {
+      const line = `Interested in custom microfluidic concept: CV-${chipId} (${subtitle}).`;
+      if (!prev.trim() || prev.startsWith("Interested in custom microfluidic concept:")) return line;
+      return `${prev.trim()}\n${line}`;
+    });
     document.getElementById("enquire")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
@@ -753,6 +764,11 @@ export function AdiCellVoyageClient() {
                 <div className="case-caveat" style={{ marginTop: "auto" }}>
                   <b>Define the operating sequence:</b> Independent schedules and continuous perfusion need design review. A laboratory chip alone is not a complete flight experiment.
                 </div>
+                <div>
+                  <a className="link-arrow" href="#chip-explorer">
+                    Inspect seven 3D chip concepts <span className="arw" aria-hidden="true">↓</span>
+                  </a>
+                </div>
               </article>
             </div>
 
@@ -763,10 +779,32 @@ export function AdiCellVoyageClient() {
         </div>
       </SectionPlain>
 
-      <SectionPlain id="capabilities">
+      <SectionPlain id="chip-explorer">
         <div className="gutter">
           <div className="gutter-label">
-            <span className="num">05</span>Capabilities
+            <span className="num">05</span>Chip concepts
+          </div>
+          <div>
+            <div className="row-between mb-3" style={{ alignItems: "flex-end" }}>
+              <h2 id="chip-explorer-heading">Seven microfluidic slide concepts</h2>
+              <Link className="link-arrow" href="/adi-cellvoyage/explorer">
+                Open full-page explorer <span className="arw" aria-hidden="true">→</span>
+              </Link>
+            </div>
+            <p className="body measure">
+              Explore seven conceptual 75 × 25 mm borosilicate glass slide architectures from the CellVoyage parametric microfluidic design study. Rotate the models, separate glass layers, inspect nominal features or export clean PNG renders. These visual concepts are for scoping discussions and have no CFD, fabrication or flight validation.
+            </p>
+          </div>
+        </div>
+        <div className="mt-4">
+          <CellVoyageExplorer variant="embedded" onEnquireChip={enquireChip} />
+        </div>
+      </SectionPlain>
+
+      <SectionPlain id="capabilities" rule>
+        <div className="gutter">
+          <div className="gutter-label">
+            <span className="num">06</span>Capabilities
           </div>
           <div>
             <div className="row-between mb-4" style={{ alignItems: "flex-end" }}>
@@ -855,7 +893,7 @@ export function AdiCellVoyageClient() {
       <SectionPlain id="conditions" band>
         <div className="gutter">
           <div className="gutter-label">
-            <span className="num">06</span>Handling plan
+            <span className="num">07</span>Handling plan
           </div>
           <div>
             <div className="row-between mb-4" style={{ alignItems: "flex-end" }}>
@@ -901,7 +939,7 @@ export function AdiCellVoyageClient() {
       <SectionPlain id="pricing">
         <div className="gutter">
           <div className="gutter-label">
-            <span className="num">07</span>Indicative pricing
+            <span className="num">08</span>Indicative pricing
           </div>
           <div>
             <div className="row-between mb-4" style={{ alignItems: "flex-end" }}>
@@ -1010,7 +1048,7 @@ export function AdiCellVoyageClient() {
       <SectionPlain id="journey" band>
         <div className="gutter">
           <div className="gutter-label">
-            <span className="num">08</span>Process
+            <span className="num">09</span>Process
           </div>
           <div>
             <div className="row-between mb-4" style={{ alignItems: "flex-end" }}>
@@ -1057,7 +1095,7 @@ export function AdiCellVoyageClient() {
       <SectionPlain id="mission-records">
         <div className="gutter">
           <div className="gutter-label">
-            <span className="num">09</span>Responsibilities
+            <span className="num">10</span>Responsibilities
           </div>
           <div>
             <div className="split mb-5">
@@ -1192,7 +1230,7 @@ export function AdiCellVoyageClient() {
       <SectionPlain id="questions" band>
         <div className="gutter">
           <div className="gutter-label">
-            <span className="num">10</span>Before you plan a study
+            <span className="num">11</span>Before you plan a study
           </div>
           <div>
             <div className="row-between mb-4" style={{ alignItems: "flex-end" }}>
@@ -1212,7 +1250,7 @@ export function AdiCellVoyageClient() {
       <SectionPlain id="enquire">
         <div className="gutter">
           <div className="gutter-label">
-            <span className="num">11</span>Enquire
+            <span className="num">12</span>Enquire
           </div>
           <div className="split split--form" style={{ gap: "3.5rem" }}>
             <div>

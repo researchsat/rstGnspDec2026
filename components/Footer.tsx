@@ -33,6 +33,7 @@ export function Footer() {
             <ul className="footer-list">
               <li><Link href="/magrise">MagRise</Link></li>
               <li><Link href="/adi-cellvoyage">ADI-CellVoyage</Link></li>
+              <li><Link href="/adi-cellvoyage/explorer">CellVoyage 3D Explorer</Link></li>
               <li><Link href="/how-it-works">How It Works</Link></li>
               <li><Link href="/applications">Applications</Link></li>
               <li><Link href="/first-mission">First Mission</Link></li>

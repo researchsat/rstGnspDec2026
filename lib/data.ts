@@ -12,6 +12,7 @@ export type Route =
   | "first-mission"
   | "flight-heritage"
   | "adi-cellvoyage"
+  | "cellvoyage-explorer"
   | "about"
   | "contact"
   | "faq"
@@ -286,6 +287,7 @@ export const ROUTE_TITLES: Record<Route, string> = {
   "first-mission": "Your First Space Research Mission: Start With a Question | ResearchSat",
   "flight-heritage": "Flight Heritage | ResearchSat",
   "adi-cellvoyage": "ADI-CellVoyage | ISS Research by ResearchSat",
+  "cellvoyage-explorer": "CellVoyage 3D Microfluidic Chip Explorer | ResearchSat",
   about: "About ResearchSat | Microgravity CRO/CDMO, Adelaide",
   contact: "Contact ResearchSat | Book a Feasibility Call",
   faq: "Microgravity Research FAQ: Science, Cost, Data and Timelines | ResearchSat",
